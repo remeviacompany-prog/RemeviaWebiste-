@@ -10698,3 +10698,88 @@ body .bhero .btn--ghost-light:hover { border-color: var(--lt-navy) !important; }
   }
   body .bhero__stage .bhero__grid { padding-top: 62vw; }
 }
+
+/* ==========================================================================
+   Light green with glossy molecules (George, 1 Dec 2026): replaces the thick green on
+   page heroes, the dark science band, About impact, credo/vision cards and the CTA band.
+   ========================================================================== */
+:root {
+  --lg-mol: url("/assets/img/molecules-light.svg");
+  --lg-head: #13325B;
+  --lg-text: #3B4A63;
+  --lg-green: #1F7A3A;
+}
+
+/* Page heroes: Products, Science, About, Contact */
+body .phero,
+body .phero--products, body .phero--science, body .phero--about, body .phero--contact {
+  color: var(--lg-text) !important;
+  background: var(--lg-mol) center / cover no-repeat, #E8F6EE !important;
+}
+body .phero::before, body .phero::after { display: none !important; }
+body .phero .hero-leaf { display: none !important; }
+body .phero h1 { color: var(--lg-head) !important; -webkit-text-fill-color: var(--lg-head) !important; background: none !important; }
+body .phero .lede, body .phero p { color: var(--lg-text) !important; }
+body .phero .crumbs, body .phero .crumbs span { color: var(--lg-text) !important; }
+body .phero .crumbs a { color: var(--lg-green) !important; }
+
+/* Contact hero option cards were glass-on-green */
+body .phero__extra a, body .phero__extra .card, body .phero__extra > * > * {
+  color: var(--lg-head);
+}
+
+/* Dark science band (R&D process) */
+body .section--dark {
+  color: var(--lg-text) !important;
+  background: var(--lg-mol) center / cover no-repeat, #E8F6EE !important;
+}
+body .section--dark::before, body .section--dark::after { display: none !important; }
+body .section--dark h2 { color: var(--lg-head) !important; -webkit-text-fill-color: var(--lg-head) !important; }
+body .section--dark .lede, body .section--dark > .wrap > .head p { color: var(--lg-text) !important; }
+
+/* About: impact */
+body .impact {
+  color: var(--lg-text) !important;
+  background: var(--lg-mol) center / cover no-repeat, #E8F6EE !important;
+}
+body .impact::before, body .impact::after { display: none !important; }
+body .impact h2 { color: var(--lg-head) !important; -webkit-text-fill-color: var(--lg-head) !important; }
+body .impact .lede, body .impact .head p { color: var(--lg-text) !important; }
+body .impact__card {
+  background: rgba(255, 255, 255, .86) !important;
+  border: 1px solid #D5ECDD !important;
+  box-shadow: 0 16px 34px -26px rgba(19, 50, 91, .45) !important;
+  backdrop-filter: blur(6px);
+}
+body .impact__card h3 { color: var(--lg-head) !important; }
+body .impact__card p { color: var(--lg-text) !important; }
+body .impact__icon { color: var(--lg-green) !important; background: #E3F5E8 !important; }
+
+/* Home: credo and vision cards */
+body .mv__m, body .mv__v {
+  color: var(--lg-head) !important;
+  background: var(--lg-mol) center / cover no-repeat, #E8F6EE !important;
+  border: 1px solid #D5ECDD;
+}
+body .mv__m *, body .mv__v * { color: var(--lg-head) !important; -webkit-text-fill-color: var(--lg-head) !important; }
+body .mv__m :is(small, span:first-child), body .mv__v :is(small, span:first-child) { color: var(--lg-green) !important; -webkit-text-fill-color: var(--lg-green) !important; }
+
+/* Closing call to action band */
+body .cta, body .cta--compact {
+  color: var(--lg-head) !important;
+  background: var(--lg-mol) center / cover no-repeat, #E8F6EE !important;
+}
+body .cta::before, body .cta::after { display: none !important; }
+body .cta h2 { color: var(--lg-head) !important; -webkit-text-fill-color: var(--lg-head) !important; }
+body .cta__badge { color: #fff !important; background: #2E9E48 !important; }
+body .cta .cta__btn {
+  color: #fff !important;
+  background: linear-gradient(135deg, #5BCB68, #2E9E48 55%, #1F7A3A) !important;
+  border-color: transparent !important;
+}
+
+/* Contact hero option cards on the light green background */
+body .phero .etype { background: rgba(255, 255, 255, .88) !important; border: 1px solid #D5ECDD !important; color: var(--lg-head) !important; }
+body .phero .etype b { color: var(--lg-head) !important; }
+body .phero .etype span { color: var(--lg-text) !important; }
+body .phero .etype[aria-pressed="true"], body .phero .etype.is-on { background: #fff !important; border-color: #2E9E48 !important; box-shadow: 0 0 0 2px rgba(46, 158, 72, .25) !important; }

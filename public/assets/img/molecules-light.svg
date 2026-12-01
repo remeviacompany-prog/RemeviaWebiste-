@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <!-- Soft mint background with glossy glass-ball molecules, after George's EKSIT-CRD reference (1 Dec 2026). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4FBF6"/>
+      <stop offset=".55" stop-color="#E6F6EE"/>
+      <stop offset="1" stop-color="#DCF1EE"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <!-- glossy glass atom: bright highlight top-left, teal body, darker rim -->
+    <radialGradient id="atom" cx=".34" cy=".3" r=".75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset=".22" stop-color="#D6F1EE" stop-opacity=".9"/>
+      <stop offset=".7" stop-color="#8CCFCB" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#5BAFAE" stop-opacity=".9"/>
+    </radialGradient>
+    <radialGradient id="atomG" cx=".34" cy=".3" r=".75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset=".25" stop-color="#DDF4E2" stop-opacity=".9"/>
+      <stop offset=".7" stop-color="#97D6A8" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#5FB878" stop-opacity=".9"/>
+    </radialGradient>
+    <linearGradient id="bond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9F7F5"/>
+      <stop offset=".5" stop-color="#9FD3CF"/>
+      <stop offset="1" stop-color="#7CC0BC"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="softer" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+    <!-- one molecule: bonds first, then atoms -->
+    <g id="mol">
+      <g stroke="url(#bond)" stroke-width="9" stroke-linecap="round" opacity=".8">
+        <line x1="0" y1="0" x2="70" y2="-40"/>
+        <line x1="70" y1="-40" x2="140" y2="0"/>
+        <line x1="140" y1="0" x2="140" y2="80"/>
+        <line x1="0" y1="0" x2="-10" y2="85"/>
+        <line x1="140" y1="0" x2="210" y2="-35"/>
+        <line x1="-10" y1="85" x2="-80" y2="125"/>
+      </g>
+      <circle cx="0" cy="0" r="26" fill="url(#atom)"/>
+      <circle cx="70" cy="-40" r="18" fill="url(#atomG)"/>
+      <circle cx="140" cy="0" r="30" fill="url(#atom)"/>
+      <circle cx="140" cy="80" r="17" fill="url(#atom)"/>
+      <circle cx="-10" cy="85" r="21" fill="url(#atomG)"/>
+      <circle cx="210" cy="-35" r="15" fill="url(#atom)"/>
+      <circle cx="-80" cy="125" r="19" fill="url(#atom)"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <ellipse cx="560" cy="380" rx="520" ry="300" fill="url(#glow)"/>
+
+  <!-- far, out of focus -->
+  <g filter="url(#soft)" opacity=".55">
+    <use href="#mol" transform="translate(470 140) scale(.9) rotate(18)"/>
+    <use href="#mol" transform="translate(720 640) scale(1.05) rotate(-24)"/>
+    <use href="#mol" transform="translate(130 700) scale(.8) rotate(40)"/>
+  </g>
+  <!-- middle distance, slightly soft -->
+  <g filter="url(#softer)" opacity=".7">
+    <use href="#mol" transform="translate(1020 470) scale(.85) rotate(-12)"/>
+    <use href="#mol" transform="translate(320 470) scale(.6) rotate(70)"/>
+  </g>
+  <!-- near, sharp, at the edges so text stays clear -->
+  <g opacity=".9">
+    <use href="#mol" transform="translate(980 120) scale(1.15) rotate(8)"/>
+    <use href="#mol" transform="translate(60 160) scale(.95) rotate(-30)"/>
+  </g>
+</svg>

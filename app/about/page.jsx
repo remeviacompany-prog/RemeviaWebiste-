@@ -22,7 +22,7 @@ export default function AboutPage() {
           rows: [
             { label: t("Origin"), value: t("Kerala, India") },
             { label: t("Heritage"), value: t("Spices & medicinal plants") },
-            { label: t("Method"), value: t("Supercritical extraction") },
+            { label: t("Method"), value: t("Extraction") },
             { label: t("Formulations"), value: '6' },
             { label: t("Antibiotics"), value: '0', highlight: true },
           ],
@@ -37,10 +37,10 @@ export default function AboutPage() {
             <span className="eyebrow">{t("Who we are")}</span>
             <h2>{t("Our story")}</h2>
             <p className="story__lead">{t("Remevia began in God's Own Country, Kerala, when our founders saw how heavily poultry farming had come to rely on antibiotics, and how much risk that created for people and the planet.")}</p>
-            <p>{t("They believed the answer already existed in nature. Kerala's spices and medicinal plants have protected people and animals for centuries. Today we combine that botanical heritage with modern supercritical extraction and standardized formulation to give poultry and livestock producers a reliable, scientifically validated natural alternative.")}</p>
+            <p>{t("They believed the answer already existed in nature. Kerala's spices and medicinal plants have protected people and animals for centuries. Today we combine that botanical heritage with modern extraction and standardized formulation to give poultry and livestock producers a reliable, scientifically validated natural alternative.")}</p>
             <ul className="story__points">
               <li><Icon name="leaf" size={20} />{t("Spices & medicinal plants")}</li>
-              <li><Icon name="lab" size={20} />{t("Supercritical extraction")}</li>
+              <li><Icon name="lab" size={20} />{t("Extraction")}</li>
               <li><Icon name="check" size={20} />{t("Standardised formulations")}</li>
             </ul>
           </div>

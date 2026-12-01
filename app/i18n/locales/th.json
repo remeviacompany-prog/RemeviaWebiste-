@@ -7,7 +7,6 @@
   "[Remevia R&D Facility & Extraction Center, Kerala]": "[ศูนย์วิจัยพัฒนาและการสกัดของ Remevia รัฐเกรละ]",
   "Our story": "เรื่องราวของเรา",
   "Remevia began in Irinjalakuda, Kerala, when our founders saw how heavily poultry farming had come to rely on antibiotics, and how much risk that created for people and the planet.": "Remevia เริ่มต้นที่เมืองอิรินจาลากุดา รัฐเกรละ เมื่อผู้ก่อตั้งของเราเห็นว่าการเลี้ยงสัตว์ปีกพึ่งพายาปฏิชีวนะมากเพียงใด และสร้างความเสี่ยงต่อผู้คนและโลกมากเพียงใด",
-  "They believed the answer already existed in nature. Kerala's spices and medicinal plants have protected people and animals for centuries. Today we combine that botanical heritage with modern supercritical extraction and standardized formulation to give poultry and livestock producers a reliable, scientifically validated natural alternative.": "พวกเขาเชื่อว่าคำตอบมีอยู่แล้วในธรรมชาติ เครื่องเทศและพืชสมุนไพรของรัฐเกรละปกป้องผู้คนและสัตว์มาหลายศตวรรษ วันนี้เราผสานมรดกทางพฤกษศาสตร์นั้นเข้ากับการสกัดแบบซูเปอร์คริติคอลสมัยใหม่และสูตรที่ได้มาตรฐาน เพื่อมอบทางเลือกจากธรรมชาติที่เชื่อถือได้และผ่านการรับรองทางวิทยาศาสตร์แก่ผู้ผลิตสัตว์ปีกและปศุสัตว์",
   "Our credo": "หลักยึดของเรา",
   "“Nature Provides the Molecules. Remevia Finds the Formulation.”": "“ธรรมชาติให้โมเลกุล Remevia ค้นหาสูตร”",
   "Our vision": "วิสัยทัศน์ของเรา",
@@ -971,7 +970,6 @@
   "Heritage": "มรดกภูมิปัญญา",
   "Spices & medicinal plants": "เครื่องเทศและพืชสมุนไพร",
   "Method": "วิธีการ",
-  "Supercritical extraction": "การสกัดแบบซูเปอร์คริติคัล",
   "Formulations": "สูตรผลิตภัณฑ์",
   "Antibiotics": "ยาปฏิชีวนะ",
   "Close": "ปิด",
@@ -1259,5 +1257,7 @@
   "Enter your flock and pick your products. Get a day-by-day dosing calendar and the quantities to order, worked out from Remevia label rates.": "กรอกข้อมูลฝูงและเลือกผลิตภัณฑ์ของคุณ รับตารางการให้ยารายวันและปริมาณที่ต้องสั่ง คำนวณจากอัตราตามฉลากของ Remevia",
   "Total cycle requirement": "ปริมาณที่ต้องใช้ทั้งรอบ",
   "Daily mixing rate (per 1,000 L of water)": "อัตราผสมรายวัน (ต่อน้ำ 1,000 ลิตร)",
-  "Breeder feed intake: about 125 g per bird per day (males and females) from week 18.": "ปริมาณอาหารของไก่พ่อแม่พันธุ์: ประมาณ 125 กรัมต่อตัวต่อวัน (ตัวผู้และตัวเมีย) ตั้งแต่สัปดาห์ที่ 18"
+  "Breeder feed intake: about 125 g per bird per day (males and females) from week 18.": "ปริมาณอาหารของไก่พ่อแม่พันธุ์: ประมาณ 125 กรัมต่อตัวต่อวัน (ตัวผู้และตัวเมีย) ตั้งแต่สัปดาห์ที่ 18",
+  "Extraction": "การสกัด",
+  "They believed the answer already existed in nature. Kerala's spices and medicinal plants have protected people and animals for centuries. Today we combine that botanical heritage with modern extraction and standardized formulation to give poultry and livestock producers a reliable, scientifically validated natural alternative.": "พวกเขาเชื่อว่าคำตอบมีอยู่แล้วในธรรมชาติ เครื่องเทศและพืชสมุนไพรของรัฐเกรละปกป้องผู้คนและสัตว์มาหลายศตวรรษ วันนี้เราผสานมรดกทางพฤกษศาสตร์นั้นเข้ากับการสกัดสมัยใหม่และสูตรที่ได้มาตรฐาน เพื่อมอบทางเลือกจากธรรมชาติที่เชื่อถือได้และผ่านการรับรองทางวิทยาศาสตร์แก่ผู้ผลิตสัตว์ปีกและปศุสัตว์"
 }
