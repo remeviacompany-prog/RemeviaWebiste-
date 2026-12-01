@@ -343,7 +343,6 @@
   "Day 1 to day 40": "วันที่ 1 ถึงวันที่ 40",
   "50 kg laminated bag": "ถุงลามิเนต 50 kg",
   "2 kg / 1,000 kg feed": "2 kg / อาหาร 1,000 kg",
-  "Week 60 to week 100": "สัปดาห์ที่ 60 ถึงสัปดาห์ที่ 100",
   "Prevention": "ป้องกัน",
   "200 ml / 1,000 L water": "200 ml / น้ำ 1,000 L",
   "Twice a day for 7–14 days": "วันละสองครั้ง เป็นเวลา 7–14 วัน",
@@ -1259,5 +1258,6 @@
   "Daily mixing rate (per 1,000 L of water)": "อัตราผสมรายวัน (ต่อน้ำ 1,000 ลิตร)",
   "Breeder feed intake: about 125 g per bird per day (males and females) from week 18.": "ปริมาณอาหารของไก่พ่อแม่พันธุ์: ประมาณ 125 กรัมต่อตัวต่อวัน (ตัวผู้และตัวเมีย) ตั้งแต่สัปดาห์ที่ 18",
   "Extraction": "การสกัด",
-  "They believed the answer already existed in nature. Kerala's spices and medicinal plants have protected people and animals for centuries. Today we combine that botanical heritage with modern extraction and standardized formulation to give poultry and livestock producers a reliable, scientifically validated natural alternative.": "พวกเขาเชื่อว่าคำตอบมีอยู่แล้วในธรรมชาติ เครื่องเทศและพืชสมุนไพรของรัฐเกรละปกป้องผู้คนและสัตว์มาหลายศตวรรษ วันนี้เราผสานมรดกทางพฤกษศาสตร์นั้นเข้ากับการสกัดสมัยใหม่และสูตรที่ได้มาตรฐาน เพื่อมอบทางเลือกจากธรรมชาติที่เชื่อถือได้และผ่านการรับรองทางวิทยาศาสตร์แก่ผู้ผลิตสัตว์ปีกและปศุสัตว์"
+  "They believed the answer already existed in nature. Kerala's spices and medicinal plants have protected people and animals for centuries. Today we combine that botanical heritage with modern extraction and standardized formulation to give poultry and livestock producers a reliable, scientifically validated natural alternative.": "พวกเขาเชื่อว่าคำตอบมีอยู่แล้วในธรรมชาติ เครื่องเทศและพืชสมุนไพรของรัฐเกรละปกป้องผู้คนและสัตว์มาหลายศตวรรษ วันนี้เราผสานมรดกทางพฤกษศาสตร์นั้นเข้ากับการสกัดสมัยใหม่และสูตรที่ได้มาตรฐาน เพื่อมอบทางเลือกจากธรรมชาติที่เชื่อถือได้และผ่านการรับรองทางวิทยาศาสตร์แก่ผู้ผลิตสัตว์ปีกและปศุสัตว์",
+  "Week 50 onwards": "ตั้งแต่สัปดาห์ที่ 50 เป็นต้นไป"
 }

@@ -385,7 +385,7 @@ export default function ProductsPage() {
             overflowX: 'auto',
             boxShadow: '0 4px 16px -6px rgba(15,27,61,.04)'
           }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '760px', textAlign: 'start' }}>
+            <table className="cmp-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: '760px', textAlign: 'start' }}>
               <thead>
                 <tr style={{ background: '#F8FAFB', borderBottom: '1px solid #E2E8F0' }}>
                   <th style={{ padding: '16px 20px', fontSize: '13px', fontWeight: 600, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '.05em' }}>{t("PRODUCT")}</th>
@@ -397,85 +397,85 @@ export default function ProductsPage() {
               </thead>
               <tbody>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '16px 20px' }}>
+                  <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
                     <Link href="/products/tltreat" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TLTREAT</Link>
                   </td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Broilers")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("1 kg / 1,000 kg feed")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Day 1 to day 40")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("50 kg laminated bag")}</td>
+                  <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Broilers")}</td>
+                  <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("1 kg / 1,000 kg feed")}</td>
+                  <td data-label={t("PROGRAMME")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Day 1 to day 40")}</td>
+                  <td data-label={t("PACKING")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("50 kg laminated bag")}</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '16px 20px' }}>
+                  <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
                     <Link href="/products/tltreat" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TLTREAT</Link>
                   </td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Layers")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("2 kg / 1,000 kg feed")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Week 60 to week 100")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("50 kg laminated bag")}</td>
+                  <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Layers")}</td>
+                  <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("2 kg / 1,000 kg feed")}</td>
+                  <td data-label={t("PROGRAMME")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Week 50 onwards")}</td>
+                  <td data-label={t("PACKING")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("50 kg laminated bag")}</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '16px 20px' }}>
+                  <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
                     <Link href="/products/curtect-crd" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>CURTECT-CRD</Link>
                   </td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Prevention")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("200 ml / 1,000 L water")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Twice a day for 7–14 days")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
+                  <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Prevention")}</td>
+                  <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("200 ml / 1,000 L water")}</td>
+                  <td data-label={t("PROGRAMME")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Twice a day for 7–14 days")}</td>
+                  <td data-label={t("PACKING")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '16px 20px' }}>
+                  <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
                     <Link href="/products/curtect-crd" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>CURTECT-CRD</Link>
                   </td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Post-vaccination / adjunct")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("200 ml / 1,000 L water")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Twice a day for 4 days, 8 h apart")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
+                  <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Post-vaccination / adjunct")}</td>
+                  <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("200 ml / 1,000 L water")}</td>
+                  <td data-label={t("PROGRAMME")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Twice a day for 4 days, 8 h apart")}</td>
+                  <td data-label={t("PACKING")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '16px 20px' }}>
+                  <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
                     <Link href="/products/eksit-crd" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>EKSIT-CRD</Link>
                   </td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Mycoplasma Gallisepticum & CRD")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("200 ml / 1,000 L water")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Day 16 to 36 (2-days ON / 2-days OFF)")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
+                  <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Mycoplasma Gallisepticum & CRD")}</td>
+                  <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("200 ml / 1,000 L water")}</td>
+                  <td data-label={t("PROGRAMME")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Day 16 to 36 (2-days ON / 2-days OFF)")}</td>
+                  <td data-label={t("PACKING")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '16px 20px' }}>
+                  <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
                     <Link href="/products/tlegg" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TLEGG</Link>
                   </td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Layers")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("1 kg / 1,000 kg feed")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Continuous in feed")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("50 kg laminated bag")}</td>
+                  <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Layers")}</td>
+                  <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("1 kg / 1,000 kg feed")}</td>
+                  <td data-label={t("PROGRAMME")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Continuous in feed")}</td>
+                  <td data-label={t("PACKING")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("50 kg laminated bag")}</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '16px 20px' }}>
+                  <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
                     <Link href="/products/tlrepeal" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TLREPEAL</Link>
                   </td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("In water")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("150 ml / 1,000 L water")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Alternate weeks")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
+                  <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("In water")}</td>
+                  <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("150 ml / 1,000 L water")}</td>
+                  <td data-label={t("PROGRAMME")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Alternate weeks")}</td>
+                  <td data-label={t("PACKING")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '16px 20px' }}>
+                  <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
                     <Link href="/products/tlrepeal" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TLREPEAL</Link>
                   </td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Nest spray")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("300 ml / 1,000 L water")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Alternate weeks, rotate with water use")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
+                  <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Nest spray")}</td>
+                  <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("300 ml / 1,000 L water")}</td>
+                  <td data-label={t("PROGRAMME")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Alternate weeks, rotate with water use")}</td>
+                  <td data-label={t("PACKING")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '16px 20px' }}>
+                  <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
                     <Link href="/products/tl-healer" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TL HEALER</Link>
                   </td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Wounds, tick bites")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Spray or apply directly")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("On affected area as needed")}</td>
-                  <td style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
+                  <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Wounds, tick bites")}</td>
+                  <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Spray or apply directly")}</td>
+                  <td data-label={t("PROGRAMME")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("On affected area as needed")}</td>
+                  <td data-label={t("PACKING")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("5 kg, 20 kg bottles")}</td>
                 </tr>
               </tbody>
             </table>
