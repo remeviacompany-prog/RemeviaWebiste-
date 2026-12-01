@@ -10848,3 +10848,29 @@ body .bhero__stage::after {
   body .bhero__stage::after { background: linear-gradient(180deg, rgba(232, 246, 238, 0) 0, rgba(232, 246, 238, 0) 58vw, rgba(232, 246, 238, .9) 78vw) !important; }
   body .bhero__stage .bhero__grid { padding-top: 62vw !important; }
 }
+
+/* Challenge → answer arrow: on phones it sat over the last card's text. Put it on the seam
+   between the two panels and give it a gentle bounce so it reads as a pointer, not a button. */
+body .split__arrow {
+  color: #fff;
+  background: linear-gradient(135deg, #5BCB68, #2E9E48 55%, #1F7A3A);
+  box-shadow: 0 0 0 6px #fff, 0 10px 22px -10px rgba(31, 122, 58, .7);
+  pointer-events: none;
+}
+body .split__arrow svg { animation: split-nudge 1.8s ease-in-out infinite; }
+@keyframes split-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 4px 0; } }
+@media (max-width: 820px) {
+  body .split__arrow {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 52px;
+    height: 52px;
+    margin: -26px auto;
+    justify-self: center;
+  }
+  body .split__side--problem { padding-bottom: 44px; }
+  body .split__side--answer { padding-top: 44px; }
+  @keyframes split-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
+}
+@media (prefers-reduced-motion: reduce) { body .split__arrow svg { animation: none; } }
