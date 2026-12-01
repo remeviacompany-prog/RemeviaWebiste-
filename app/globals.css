@@ -10827,3 +10827,24 @@ body :is(.bhero, .dhero, .phero) .btn--ghost-light {
   border: 1.5px solid #C9D6EA !important;
 }
 body :is(.bhero, .dhero, .phero) .btn--ghost-light:hover { border-color: var(--lg-head) !important; }
+
+/* Home hero keeps George's leaf, laid over the molecule background (2 Dec 2026).
+   multiply lets the photo's white backdrop take on the mint background. */
+body .bhero { position: relative; isolation: isolate; }
+body .bhero__stage { isolation: auto; }
+body .bhero__stage::before {
+  display: block !important;
+  background: url("/assets/img/hero-leaf-light.jpg") right top 14% / auto 165% no-repeat !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: multiply;
+}
+body .bhero__stage::after {
+  display: block !important;
+  background: linear-gradient(90deg, rgba(232, 246, 238, .92) 0%, rgba(232, 246, 238, .75) 38%, rgba(232, 246, 238, 0) 66%) !important;
+}
+@media (max-width: 860px) {
+  body .bhero__stage::before { background-position: center top !important; background-size: 100% auto !important; }
+  body .bhero__stage::after { background: linear-gradient(180deg, rgba(232, 246, 238, 0) 0, rgba(232, 246, 238, 0) 58vw, rgba(232, 246, 238, .9) 78vw) !important; }
+  body .bhero__stage .bhero__grid { padding-top: 62vw !important; }
+}
