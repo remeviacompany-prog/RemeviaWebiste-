@@ -60,9 +60,15 @@ export default function EmailPopup() {
       setInvalid(true);
       return;
     }
-    // Connect the mailing-list service here: send `value` to it.
     setInvalid(false);
     setDone(true);
+    // Save the sign-up (Firestore → subscribers). The thank-you shows straight away; a failed save
+    // is only logged, so the visitor is never blocked from the website.
+    fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: value, page: window.location.pathname }),
+    }).catch(() => {});
   };
 
   return (

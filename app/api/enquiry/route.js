@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { saveRecord } from '../../lib/firebase';
 
 // Receives enquiries from the site's forms and emails them to the Remevia team.
 // Email is sent through Resend (https://resend.com). Set these on the server:
@@ -56,13 +57,23 @@ export async function POST(request) {
     .map(([key, label]) => `<tr><td style="padding:6px 14px 6px 0;color:#666;vertical-align:top">${label}</td><td style="padding:6px 0;white-space:pre-wrap">${escape(data[key])}</td></tr>`)
     .join('')}</table>`;
 
+  // 1. Save every enquiry in Firestore first, so the lead is kept even if email fails.
+  let saved = false;
+  try {
+    saved = await saveRecord('enquiries', { kind: isDocRequest ? 'document' : 'enquiry', ...data });
+  } catch (err) {
+    console.error('[enquiry] Firestore save failed', err?.code || err?.message || err);
+  }
+
+  // 2. Email it to the team when Resend is set up.
   const key = process.env.RESEND_API_KEY;
   if (!key) {
-    console.warn('[enquiry] RESEND_API_KEY is not set, so this enquiry was not emailed:\n' + text);
+    if (saved) return NextResponse.json({ ok: true, saved: true, emailed: false });
+    console.warn('[enquiry] Neither Firestore nor RESEND_API_KEY is set, so this enquiry was not kept:\n' + text);
     // In development, accept it so the form can be tested. In production, report the failure
     // so the visitor is told to email instead of the lead being lost.
-    if (process.env.NODE_ENV !== 'production') return NextResponse.json({ ok: true, emailed: false });
-    return NextResponse.json({ ok: false, error: 'Email is not configured.' }, { status: 503 });
+    if (process.env.NODE_ENV !== 'production') return NextResponse.json({ ok: true, saved: false, emailed: false });
+    return NextResponse.json({ ok: false, error: 'Enquiries are not configured.' }, { status: 503 });
   }
 
   const res = await fetch('https://api.resend.com/emails', {
@@ -80,7 +91,9 @@ export async function POST(request) {
 
   if (!res.ok) {
     console.error('[enquiry] Resend error', res.status, await res.text());
+    // The enquiry is still safe in Firestore, so the visitor does not need to try again.
+    if (saved) return NextResponse.json({ ok: true, saved: true, emailed: false });
     return NextResponse.json({ ok: false, error: 'Could not send.' }, { status: 502 });
   }
-  return NextResponse.json({ ok: true, emailed: true });
+  return NextResponse.json({ ok: true, saved, emailed: true });
 }
