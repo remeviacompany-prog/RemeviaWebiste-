@@ -20,6 +20,9 @@ const FIELDS = [
   ['business', 'Business type'],
   ['flock', 'Flock size'],
   ['products', 'Products of interest'],
+  ['doc', 'Document'],
+  ['deliver', 'Send it by'],
+  ['web', 'Website'],
   ['message', 'Message'],
   ['page', 'Sent from page'],
 ];

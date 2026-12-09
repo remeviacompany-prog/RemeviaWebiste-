@@ -9,7 +9,8 @@ service cloud.firestore {
     match /enquiries/{id} {
       allow create: if request.resource.data.keys().hasOnly([
             'type', 'kind', 'name', 'company', 'email', 'phone', 'country', 'city',
-            'business', 'flock', 'products', 'message', 'page', 'emailed', 'createdAt'])
+            'business', 'flock', 'products', 'message', 'page', 'emailed', 'createdAt',
+            'doc', 'deliver', 'web'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 200
         && request.resource.data.phone is string

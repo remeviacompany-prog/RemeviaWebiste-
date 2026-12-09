@@ -8,11 +8,13 @@ import { Icon } from './icons';
 
 const EVENT = 'remevia:datasheet';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const EMPTY = { name: '', company: '', phone: '', email: '', website: '' };
+const EMPTY = { name: '', company: '', phone: '', email: '', web: '', country: '', deliver: 'whatsapp', website: '' };
 
 // Any button on the site opens the one shared dialog by firing this event.
-export function DatasheetButton({ product, doc = 'Datasheet', className = 'btn', style, children }) {
-  const open = () => window.dispatchEvent(new CustomEvent(EVENT, { detail: { product, doc } }));
+// `file` is the document's URL: once the visitor's details are saved, it downloads straight away.
+// `gated` asks for the fuller form (organisation, website, country, email or WhatsApp) used for research reports.
+export function DatasheetButton({ product, doc = 'Datasheet', file, gated = false, className = 'btn', style, children }) {
+  const open = () => window.dispatchEvent(new CustomEvent(EVENT, { detail: { product, doc, file, gated } }));
   return (
     <button type="button" className={className} style={style} onClick={open} aria-haspopup="dialog">
       {children}
@@ -56,7 +58,7 @@ export default function DatasheetRequest() {
   const router = useRouter();
   const pathname = usePathname() || '/';
   const dialog = useRef(null);
-  const [request, setRequest] = useState({ product: '', doc: 'Datasheet', targetUrl: null, isViewDetails: false });
+  const [request, setRequest] = useState({ product: '', doc: 'Datasheet', file: null, gated: false, targetUrl: null, isViewDetails: false });
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
@@ -77,6 +79,8 @@ export default function DatasheetRequest() {
       setRequest({
         product: e.detail?.product || '',
         doc: e.detail?.doc || 'Datasheet',
+        file: e.detail?.file || null,
+        gated: Boolean(e.detail?.gated),
         targetUrl: e.detail?.targetUrl || null,
         isViewDetails: Boolean(e.detail?.isViewDetails),
       });
@@ -99,10 +103,16 @@ export default function DatasheetRequest() {
   const submit = async (e) => {
     e.preventDefault();
     const er = {};
+    const viaEmail = request.gated && form.deliver === 'email';
     if (!form.name.trim()) er.name = 'Enter your name.';
-    if (!form.company.trim()) er.company = 'Enter your company name.';
-    if (form.phone.replace(/\D/g, '').length < 7) er.phone = 'Enter your WhatsApp number with country code.';
-    if (form.email.trim() && !EMAIL.test(form.email.trim())) er.email = 'Enter a valid email address.';
+    if (!form.company.trim()) er.company = request.gated ? 'Enter your organisation name.' : 'Enter your company name.';
+    if (request.gated && !form.country.trim()) er.country = 'Enter your country.';
+    if (viaEmail) {
+      if (!EMAIL.test(form.email.trim())) er.email = 'Enter a valid email address.';
+    } else {
+      if (form.phone.replace(/\D/g, '').length < 7) er.phone = 'Enter your WhatsApp number with country code.';
+      if (form.email.trim() && !EMAIL.test(form.email.trim())) er.email = 'Enter a valid email address.';
+    }
     setErrors(er);
     if (Object.keys(er).length) return;
 
@@ -113,6 +123,10 @@ export default function DatasheetRequest() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
+          // The API needs a phone number; for email delivery the email stands in for it.
+          phone: form.phone.trim() || (viaEmail ? `email: ${form.email.trim()}` : ''),
+          deliver: request.gated ? form.deliver : 'download',
+          doc: request.doc,
           kind: 'document',
           type: request.isViewDetails ? 'Product details request' : `${request.doc} request`,
           products: request.product ? [request.product] : [],
@@ -131,8 +145,18 @@ export default function DatasheetRequest() {
           dialog.current?.close();
           router.push(request.targetUrl);
         } else {
-          setForm(EMPTY);
           setStatus('sent');
+          // Start the download straight away when the file is on the website.
+          if (request.file) {
+            const a = document.createElement('a');
+            a.href = request.file;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.download = '';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }
         }
       } else {
         setStatus('failed');
@@ -168,27 +192,58 @@ export default function DatasheetRequest() {
           <span className="popup__tick" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
           </span>
-          <h2 id="sheet-title">{t("Thank you. We will send the document to your WhatsApp shortly.")}</h2>
-          <button type="button" className="btn btn--grad" onClick={close}>{t("Continue to the website")}</button>
+          {request.file ? (
+            <>
+              <h2 id="sheet-title">{t("Thank you. Your download has started.")}</h2>
+              <p>{request.gated
+                ? (form.deliver === 'email'
+                  ? t("Our team will also email a copy to {to}.", { to: form.email.trim() })
+                  : t("Our team will also send a copy to your WhatsApp."))
+                : t("If it did not open, use the button below.")}</p>
+              <a className="btn btn--grad" href={request.file} target="_blank" rel="noopener" download>
+                <Icon name="download" size={18} /> {t("Download {doc}", { doc: t(request.doc) })}
+              </a>
+              <button type="button" className="btn btn--ghost" onClick={close}>{t("Continue to the website")}</button>
+            </>
+          ) : (
+            <>
+              <h2 id="sheet-title">{t("Thank you. We will send the document to your WhatsApp shortly.")}</h2>
+              <button type="button" className="btn btn--grad" onClick={close}>{t("Continue to the website")}</button>
+            </>
+          )}
         </div>
       ) : (
         <form className="enq" onSubmit={submit} noValidate>
           <div className="enq__head">
             <span className="sheet__badge"><Icon name="file" size={18} />{title}</span>
             <h2 id="sheet-title">
-              {request.isViewDetails ? t("View product details") : t("Get the datasheet")}
+              {request.isViewDetails ? t("View product details") : request.gated ? t("Get the research report") : t("Get the document")}
             </h2>
             <p>
               {request.isViewDetails
                 ? t("Please enter your details to view full formulation specifications and dosing protocols.")
-                : t("Share your details and we will send the document to your WhatsApp.")}
+                : request.gated
+                  ? t("Tell us who you are and where to send it. The report downloads as soon as you submit.")
+                  : request.file
+                    ? t("Share your details and the document downloads straight away.")
+                    : t("Share your details and we will send the document to your WhatsApp.")}
             </p>
           </div>
 
           {field('name', 'Full name *', { autoComplete: 'name', required: true })}
-          {field('company', 'Company name *', { autoComplete: 'organization', required: true })}
-          {field('phone', 'WhatsApp number *', { type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '+91 98765 43210', required: true })}
-          {field('email', 'Email (optional)', { type: 'email', autoComplete: 'email' })}
+          {field('company', request.gated ? 'Organisation name *' : 'Company name *', { autoComplete: 'organization', required: true })}
+          {request.gated && field('web', 'Website (optional)', { type: 'url', autoComplete: 'url', placeholder: 'www.example.com' })}
+          {request.gated && field('country', 'Country of residence *', { autoComplete: 'country-name', required: true })}
+          {request.gated && (
+            <fieldset className="field enq__deliver full">
+              <legend>{t("Send the report to my")}</legend>
+              <label><input type="radio" name="deliver" value="whatsapp" checked={form.deliver !== 'email'} onChange={set('deliver')} /> {t("WhatsApp")}</label>
+              <label><input type="radio" name="deliver" value="email" checked={form.deliver === 'email'} onChange={set('deliver')} /> {t("Email")}</label>
+            </fieldset>
+          )}
+          {(!request.gated || form.deliver !== 'email')
+            && field('phone', 'WhatsApp number *', { type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '+91 98765 43210', required: true })}
+          {field('email', request.gated && form.deliver === 'email' ? 'Email *' : 'Email (optional)', { type: 'email', autoComplete: 'email' })}
 
           {/* Honeypot: hidden from people, filled in by bots */}
           <input className="enq__trap" name="website" tabIndex="-1" autoComplete="off" value={form.website} onChange={set('website')} aria-hidden="true" />
@@ -200,7 +255,7 @@ export default function DatasheetRequest() {
           <button className="btn btn--grad full" type="submit" disabled={status === 'sending'}>
             {status === 'sending'
               ? (request.isViewDetails ? t("Opening…") : t("Sending…"))
-              : (request.isViewDetails ? t("Continue to product details →") : t("Send me the datasheet"))}
+              : (request.isViewDetails ? t("Continue to product details →") : request.file ? t("Download") : t("Send me the datasheet"))}
           </button>
         </form>
       )}

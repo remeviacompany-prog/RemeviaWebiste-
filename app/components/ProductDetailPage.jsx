@@ -6,6 +6,7 @@ import DoseCalculator from './DoseCalculator';
 import { FormulaFacts } from './PageHero';
 import { Icon, iconFor } from './icons';
 import { DatasheetButton, ViewDetailsButton } from './DatasheetRequest';
+import { docFor, fileUrl } from '../data/documents';
 import { PRODUCTS_DATA } from '../data/products';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -98,7 +99,9 @@ export default function ProductDetailPage({ product: source }) {
             <p className="lede hero-in" style={{ '--d': '.24s' }}>{product.lede}</p>
             <div className="btn-row hero-in" style={{ '--d': '.3s' }}>
               <Link className="btn btn--marigold" href={`/contact?type=trial&product=${product.name}`}>{t("Request a free trial")}</Link>
-              <DatasheetButton className="btn btn--ghost-light" product={product.name}>
+              <DatasheetButton className="btn btn--ghost-light" product={product.name}
+                doc={docFor(source.slug, 'brochure') ? 'Product brochure' : 'Datasheet'}
+                file={docFor(source.slug, 'brochure') ? fileUrl(docFor(source.slug, 'brochure').file) : undefined}>
                 <Icon name="download" size={20} />{t("Datasheet & price")}</DatasheetButton>
             </div>
           </div>
@@ -329,18 +332,27 @@ export default function ProductDetailPage({ product: source }) {
             <Head num="06" title={t("Downloads")} />
             <div className="downloads">
               {[
-                ['Product brochure', 'PDF · English', 'Product brochure'],
-                ['MSDS (Material Safety Data Sheet)', 'PDF · on request', 'MSDS'],
-                ['COA (Certificate of Analysis)', 'For registered buyers', 'COA'],
-              ].map(([name, sub, doc], idx) => (
-                <DatasheetButton key={name} className="dl" product={product.name} doc={doc}>
-                  <i><Icon name={idx === 2 ? 'certificate' : 'file'} size={22} /></i>
-                  <span><b>{t(name)}</b><small>{t(sub)}</small></span>
-                  <span className="dl__go">
-                    <Icon name="download" size={20} />
-                  </span>
-                </DatasheetButton>
-              ))}
+                ['brochure', 'Product brochure', 'Product brochure', 'file'],
+                ['msds', 'MSDS (Material Safety Data Sheet)', 'MSDS', 'file'],
+                ['coa', 'COA (Certificate of Analysis)', 'COA', 'certificate'],
+                ['research', null, 'Research report', 'lab'],
+              ].map(([kind, label, doc, icon]) => {
+                const item = docFor(source.slug, kind);
+                if (kind === 'research' && !item) return null;
+                return (
+                  <DatasheetButton key={kind} className="dl" product={product.name} doc={doc}
+                    file={item ? fileUrl(item.file) : undefined} gated={Boolean(item?.gated)}>
+                    <i><Icon name={icon} size={22} /></i>
+                    <span>
+                      <b>{t(item?.title || label)}</b>
+                      <small>{item ? (item.gated ? t("PDF · English · details required") : t("PDF · English")) : t("On request")}</small>
+                    </span>
+                    <span className="dl__go">
+                      <Icon name="download" size={20} />
+                    </span>
+                  </DatasheetButton>
+                );
+              })}
             </div>
           </div>
 
