@@ -1,13 +1,15 @@
 {
   "name": "remevia-website",
   "version": "1.0.0",
-  "description": "Remevia — Botanical alternatives to antibiotics for poultry & livestock",
+  "description": "Remevia \u2014 Botanical alternatives to antibiotics for poultry & livestock",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "upload:firebase": "node scripts/upload-to-firebase.mjs"
   },
   "dependencies": {
+    "firebase-admin": "^13.10.0",
     "lucide-react": "1.66.0",
     "next": "^16.4.6",
     "react": "^19.3.1",

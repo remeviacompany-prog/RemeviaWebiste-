@@ -1,34 +1,50 @@
-// Firebase (Firestore) for the website's server routes: saves enquiries, datasheet requests and
-// newsletter sign-ups so no lead is lost, even when email is not set up.
+// Firebase for the website's server routes: saves enquiries, datasheet requests and newsletter
+// sign-ups in Firestore so no lead is lost, even when email is not set up.
 //
-// Writes go through Firestore's REST API, so no API key or secret is needed: the Firestore
-// security rules (copy in /firestore.rules, live in Firebase console → Firestore → Rules) only
-// allow adding documents to `enquiries` and `subscribers`, with the expected fields, and nobody
-// can read them back from outside. View them in the Firebase console → Firestore → Data.
+// Two ways to write, picked automatically:
+//  1. Firebase Admin (preferred) when these are set on the server (Vercel → Settings → Environment
+//     Variables). Values come from Firebase console → Project settings → Service accounts →
+//     "Generate new private key" (a JSON file):
+//       FIREBASE_PROJECT_ID     "project_id"     (remevia-website)
+//       FIREBASE_CLIENT_EMAIL   "client_email"
+//       FIREBASE_PRIVATE_KEY    "private_key"    (paste as is, including the BEGIN/END lines)
+//     Admin writes are not subject to the security rules, so the rules can stay fully closed.
+//  2. Otherwise, Firestore's REST API with no key: the security rules (copy in /firestore.rules)
+//     allow only adding documents to `enquiries` and `subscribers`, with the expected fields.
 //
-// Optional setting (Vercel → Project → Settings → Environment Variables):
-//   FIREBASE_PROJECT_ID   defaults to remevia-website
-//   FIREBASE_DISABLED=1   turn saving off (for example in a preview deployment)
+//   FIREBASE_DISABLED=1 turns saving off (for example in a preview deployment).
 
 const PROJECT_ID = process.env.FIREBASE_PROJECT_ID || 'remevia-website';
-const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
+const CLIENT_EMAIL = process.env.FIREBASE_CLIENT_EMAIL;
+// Vercel and .env files often store the key with literal "\n"; turn them back into line breaks.
+const PRIVATE_KEY = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n');
 
 export const firebaseConfigured = process.env.FIREBASE_DISABLED !== '1';
+export const firebaseAdminConfigured = Boolean(CLIENT_EMAIL && PRIVATE_KEY);
+
+let adminDb;
+async function admin() {
+  if (adminDb) return adminDb;
+  const { initializeApp, getApps, cert } = await import('firebase-admin/app');
+  const { getFirestore } = await import('firebase-admin/firestore');
+  const app = getApps()[0] || initializeApp({
+    credential: cert({ projectId: PROJECT_ID, clientEmail: CLIENT_EMAIL, privateKey: PRIVATE_KEY }),
+    projectId: PROJECT_ID,
+  });
+  adminDb = getFirestore(app);
+  return adminDb;
+}
 
 // Firestore REST wants every field typed; the site only stores strings.
 const toFields = (data) => Object.fromEntries(
   Object.entries(data).map(([key, value]) => [key, { stringValue: String(value ?? '') }]),
 );
-
 const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(15)), (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
 
-// Adds one document to a collection with a server `createdAt` time. Returns true when saved,
-// false when saving is turned off. Throws if Firestore rejects it (for example a field the
-// security rules do not allow).
-export async function saveRecord(collectionName, data) {
-  if (!firebaseConfigured) return false;
+async function saveViaRest(collectionName, data) {
+  const base = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
   const name = `projects/${PROJECT_ID}/databases/(default)/documents/${collectionName}/${randomId()}`;
-  const res = await fetch(`${BASE}:commit`, {
+  const res = await fetch(`${base}:commit`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -40,5 +56,18 @@ export async function saveRecord(collectionName, data) {
     }),
   });
   if (!res.ok) throw new Error(`Firestore ${res.status}: ${(await res.text()).slice(0, 300)}`);
+}
+
+// Adds one document to a collection with a server `createdAt` time. Returns true when saved,
+// false when saving is turned off. Throws if Firestore rejects it.
+export async function saveRecord(collectionName, data) {
+  if (!firebaseConfigured) return false;
+  const clean = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, String(value ?? '')]));
+  if (firebaseAdminConfigured) {
+    const { FieldValue } = await import('firebase-admin/firestore');
+    await (await admin()).collection(collectionName).add({ ...clean, createdAt: FieldValue.serverTimestamp() });
+  } else {
+    await saveViaRest(collectionName, clean);
+  }
   return true;
 }

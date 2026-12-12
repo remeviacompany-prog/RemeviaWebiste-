@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Remevia website files in Firebase Storage: anyone can read the public folders (documents,
+// images, videos); nobody can write from outside. Uploads are done with the Admin key
+// (scripts/upload-to-firebase.mjs), which these rules do not apply to.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /docs/{path=**} {
+      allow read: if true;
+    }
+    match /assets/{path=**} {
+      allow read: if true;
+    }
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

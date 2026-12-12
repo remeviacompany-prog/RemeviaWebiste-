@@ -1,10 +1,11 @@
 // Product documents (English file names, as requested by Remevia).
-// Files live under FILES_BASE: the site's own /docs folder for now, or Firebase Storage once the
-// project's billing (Blaze) is active — set NEXT_PUBLIC_FILES_BASE to
-// https://firebasestorage.googleapis.com/v0/b/remevia-website.firebasestorage.app/o/
-// and upload the same paths (docs/...) to the bucket.
+// Files are served from Firebase Storage (bucket remevia-website.firebasestorage.app, same paths
+// as /public: docs/...). Set NEXT_PUBLIC_FILES_BASE=local to serve them from the site's /public
+// folder instead, or to another base URL.
 
-const FILES_BASE = (process.env.NEXT_PUBLIC_FILES_BASE || '/').replace(/\/?$/, '/');
+export const FIREBASE_FILES = 'https://firebasestorage.googleapis.com/v0/b/remevia-website.firebasestorage.app/o/';
+const RAW_BASE = process.env.NEXT_PUBLIC_FILES_BASE || FIREBASE_FILES;
+const FILES_BASE = (RAW_BASE === 'local' ? '/' : RAW_BASE).replace(/\/?$/, '/');
 
 export const fileUrl = (path) => (FILES_BASE.includes('firebasestorage.googleapis.com')
   ? `${FILES_BASE}${encodeURIComponent(path)}?alt=media`
