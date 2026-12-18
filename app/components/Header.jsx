@@ -107,7 +107,7 @@ export default function Header() {
               <div className="menu" id="menu-products">
                 <Link href="/products/tltreat" onClick={pickFromMenu}>
                   <span className="menu__swatch" style={{ background: '#B5692A' }}></span>
-                  <span><b>TLTREAT</b><small>{t("Natural AGP replacer")}</small></span>
+                  <span><b>TL TREAT</b><small>{t("Natural AGP replacer")}</small></span>
                 </Link>
                 <Link href="/products/curtect-crd" onClick={pickFromMenu}>
                   <span className="menu__swatch" style={{ background: '#1B7EC0' }}></span>
@@ -119,11 +119,11 @@ export default function Header() {
                 </Link>
                 <Link href="/products/tlegg" onClick={pickFromMenu}>
                   <span className="menu__swatch" style={{ background: '#7DBE3F' }}></span>
-                  <span><b>TLEGG</b><small>{t("Egg yolk colour enhancer")}</small></span>
+                  <span><b>TL EGG</b><small>{t("Egg yolk colour enhancer")}</small></span>
                 </Link>
                 <Link href="/products/tlrepeal" onClick={pickFromMenu}>
                   <span className="menu__swatch" style={{ background: '#D7262E' }}></span>
-                  <span><b>TLREPEAL</b><small>{t("Avian red mite solution")}</small></span>
+                  <span><b>TL REPEAL</b><small>{t("Avian red mite solution")}</small></span>
                 </Link>
                 <Link href="/products/tl-healer" onClick={pickFromMenu}>
                   <span className="menu__swatch" style={{ background: '#EE8A1C' }}></span>
@@ -135,6 +135,9 @@ export default function Header() {
 
             <Link href="/science" aria-current={pathname === '/science' ? 'page' : undefined}>
               {t("Science")}
+            </Link>
+            <Link href="/calculator" aria-current={pathname === '/calculator' ? 'page' : undefined}>
+              {t("Calculator")}
             </Link>
             <Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>
               {t("About")}

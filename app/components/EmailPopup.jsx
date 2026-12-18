@@ -84,8 +84,8 @@ export default function EmailPopup() {
         </button>
 
         <div className="popup__art" aria-hidden="true">
-          <span className="popup__disc popup__disc--a"><img src="/assets/img/tlegg.webp" alt="" /></span>
-          <span className="popup__disc popup__disc--b"><img src="/assets/img/eksit-crd.webp" alt="" /></span>
+          <span className="popup__disc popup__disc--a"><img src="/assets/img/tl-egg-hen.webp" alt="" /></span>
+          <span className="popup__disc popup__disc--b"><img src="/assets/img/eksit-crd-hen.webp" alt="" /></span>
           <span className="popup__disc popup__disc--c"><img src="/assets/img/tl-healer.webp" alt="" /></span>
         </div>
 

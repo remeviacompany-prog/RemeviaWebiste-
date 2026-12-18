@@ -32,11 +32,11 @@ function CopyButton({ text, label }) {
 }
 
 const PRODUCT_LINKS = [
-  ['TLTREAT', '/products/tltreat', 'Gut health & growth'],
+  ['TL TREAT', '/products/tltreat', 'Gut health & growth'],
   ['CURTECT-CRD', '/products/curtect-crd', 'Respiratory support'],
   ['EKSIT-CRD', '/products/eksit-crd', 'CRD & Mycoplasma'],
-  ['TLEGG', '/products/tlegg', 'Egg quality'],
-  ['TLREPEAL', '/products/tlrepeal', 'Red mite control'],
+  ['TL EGG', '/products/tlegg', 'Egg quality'],
+  ['TL REPEAL', '/products/tlrepeal', 'Red mite control'],
   ['TL HEALER', '/products/tl-healer', 'Wounds & skin'],
 ];
 
@@ -117,7 +117,7 @@ export default function Footer() {
                 <li><Link href="/science#quality">{t("Quality control")}</Link></li>
                 <li><Link href="/products">{t("All products")}</Link></li>
                 <li><Link href="/products#dosing">{t("Dosing guide")}</Link></li>
-                <li><Link href="/#programme">{t("Flock Programme Builder")}</Link></li>
+                <li><Link href="/calculator">{t("Flock Programme Builder")}</Link></li>
                 <li><Link href="/contact?type=distributor">{t("Distributors")}</Link></li>
                 <li><Link href="/contact">{t("Contact")}</Link></li>
               </ul>

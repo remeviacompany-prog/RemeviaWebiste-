@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import PageHero from '../components/PageHero';
+import WhatsAppContinue from '../components/WhatsAppContinue';
 import { rich, useLanguage } from '../context/LanguageContext';
 
 const ETYPE = {
@@ -239,7 +240,7 @@ function ContactForm() {
             <fieldset className="full" style={{ border: 0, margin: 0, padding: 0 }}>
               <legend style={{ fontSize: '15px', fontWeight: 500, marginBottom: '10px' }}>{t("Products of interest")}</legend>
               <div className="checks">
-                {['TLTREAT', 'CURTECT-CRD', 'EKSIT-CRD', 'TLEGG', 'TLREPEAL', 'TL HEALER'].map((prod) => (
+                {['TL TREAT', 'CURTECT-CRD', 'EKSIT-CRD', 'TL EGG', 'TL REPEAL', 'TL HEALER'].map((prod) => (
                   <label key={prod}>
                     <input 
                       type="checkbox" 
@@ -282,7 +283,10 @@ function ContactForm() {
             )}
 
             {isSent && (
-              <p className="form__ok" role="status">{t("Thank you. Your enquiry was sent and our team will reply within 48 hours or 2 working days.")}</p>
+              <div className="form__sent full">
+                <p className="form__ok" role="status">{t("Thank you. Your enquiry was sent and our team will reply within 48 hours or 2 working days.")}</p>
+                <WhatsAppContinue name={formData.name} company={formData.company} about={[{ trial: 'Free trial', quote: 'Quote', distributor: 'Distributor enquiry' }[etype], ...selectedProducts].join(', ')} />
+              </div>
             )}
           </form>
 
@@ -391,11 +395,11 @@ function ContactForm() {
             </details>
             <details>
               <summary>{t("Which products go in drinking water?")}</summary>
-              <p>{t("EKSIT-CRD, CURTECT-CRD, and TLREPEAL are water-soluble liquid concentrates designed for drinking water lines. TLTREAT and TLEGG are powder premixes mixed directly into feed mash or pellets. TL HEALER is applied topically to wounds and skin.")}</p>
+              <p>{t("EKSIT-CRD, CURTECT-CRD, and TL REPEAL are water-soluble liquid concentrates designed for drinking water lines. TL TREAT and TL EGG are powder premixes mixed directly into feed mash or pellets. TL HEALER is applied topically to wounds and skin.")}</p>
             </details>
             <details>
               <summary>{t("What pack sizes and packaging are available?")}</summary>
-              <p>{t("All liquid formulations (EKSIT, CURTECT-CRD, TLREPEAL, TL HEALER) use standard heavy-duty 5 kg and 20 kg HMHDPE cans/bottles with specialized product-specific labelling. Powder premixes (TLTREAT, TLEGG) are packaged in 50 kg PP woven outer laminated bags with inner HMHDPE moisture barrier liners.")}</p>
+              <p>{t("All liquid formulations (EKSIT, CURTECT-CRD, TL REPEAL, TL HEALER) use standard heavy-duty 5 kg and 20 kg HMHDPE cans/bottles with specialized product-specific labelling. Powder premixes (TL TREAT, TL EGG) are packaged in 50 kg PP woven outer laminated bags with inner HMHDPE moisture barrier liners.")}</p>
             </details>
             <details>
               <summary>{t("What is the minimum order quantity?")}</summary>

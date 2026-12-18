@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import DoseCalculator from './DoseCalculator';
+import ProgrammeBuilder, { hasCalculator } from './ProgrammeBuilder';
 import { FormulaFacts } from './PageHero';
 import { Icon, iconFor } from './icons';
 import { DatasheetButton, ViewDetailsButton } from './DatasheetRequest';
@@ -75,6 +76,9 @@ export default function ProductDetailPage({ product: source }) {
   if (!source) return null;
   const product = tx(source);
   const liquid = source.packagingType === 'liquid';
+  const calculator = hasCalculator(source.slug);
+  // Sections after the calculator move down one number on pages that have it.
+  const num = (n) => String(n + (calculator ? 1 : 0)).padStart(2, '0');
 
   return (
     <div className={`pd ${product.cls}`} ref={root}>
@@ -98,7 +102,7 @@ export default function ProductDetailPage({ product: source }) {
             <p className="dhero__tagline hero-in" style={{ '--d': '.18s' }}>{product.tagline}</p>
             <p className="lede hero-in" style={{ '--d': '.24s' }}>{product.lede}</p>
             <div className="btn-row hero-in" style={{ '--d': '.3s' }}>
-              <Link className="btn btn--marigold" href={`/contact?type=trial&product=${product.name}`}>{t("Request a free trial")}</Link>
+              <Link className="btn btn--marigold" href={`/contact?type=trial&product=${encodeURIComponent(product.name)}`}>{t("Request a free trial")}</Link>
               <DatasheetButton className="btn btn--ghost-light" product={product.name}
                 doc={docFor(source.slug, 'brochure') ? 'Product brochure' : 'Datasheet'}
                 file={docFor(source.slug, 'brochure') ? fileUrl(docFor(source.slug, 'brochure').file) : undefined}>
@@ -140,6 +144,7 @@ export default function ProductDetailPage({ product: source }) {
           <a href="#how">{t("How it works")}</a>
           <a href="#composition">{t("Composition")}</a>
           <a href="#dosage">{t("Dosage")}</a>
+          {calculator && <a href="#programme">{t("Calculator")}</a>}
           <a href="#results">{t("Results")}</a>
           <a href="#downloads">{t("Downloads")}</a>
           <a href="#faq">{t("FAQ")}</a>
@@ -219,7 +224,7 @@ export default function ProductDetailPage({ product: source }) {
                   <thead>
                     <tr>
                       <th>{t("Use")}</th>
-                      <th>{t("Rate")}</th>
+                      <th>{t("Ratio")}</th>
                       <th>{t("Programme")}</th>
                     </tr>
                   </thead>
@@ -248,9 +253,9 @@ export default function ProductDetailPage({ product: source }) {
                 <Icon name={liquid ? 'bottle' : 'package'} />
                 <span>
                   {liquid ? (
-                    <><b>{t("Liquid Product Packaging Note:")}</b>{' '}{t("All Remevia liquid formulations (EKSIT, CURTECT-CRD, TLREPEAL, TL HEALER) are supplied in standardized, export-grade 5 kg and 20 kg HMHDPE cans/bottles with specialized, tamper-evident product-specific labeling.")}</>
+                    <><b>{t("Liquid Product Packaging Note:")}</b>{' '}{t("All Remevia liquid formulations (EKSIT, CURTECT-CRD, TL REPEAL, TL HEALER) are supplied in standardized, export-grade 5 kg and 20 kg HMHDPE cans/bottles with specialized, tamper-evident product-specific labeling.")}</>
                   ) : (
-                    <><b>{t("Powder Product Packaging Note:")}</b>{' '}{t("Remevia powder premixes (TLTREAT, TLEGG) are packaged in durable 50 kg PP woven outer laminated bags with inner HMHDPE liners to prevent moisture absorption and ensure high free-flow mixing.")}</>
+                    <><b>{t("Powder Product Packaging Note:")}</b>{' '}{t("Remevia powder premixes (TL TREAT, TL EGG) are packaged in durable 50 kg PP woven outer laminated bags with inner HMHDPE liners to prevent moisture absorption and ensure high free-flow mixing.")}</>
                   )}
                 </span>
               </p>
@@ -273,12 +278,21 @@ export default function ProductDetailPage({ product: source }) {
         </div>
       </section>
 
-      {/* 5. Results */}
+      {/* 5. Flock calculator for this product only */}
+      {calculator && (
+        <ProgrammeBuilder key={source.slug} slug={source.slug} head={(
+          <Head num="05"
+            title={t("How much {name} does your flock need?", { name: product.name })}
+            lede={t("Enter your flock type and number of birds. Get the dosing days and the quantity to order, worked out from Remevia label rates.")} />
+        )} />
+      )}
+
+      {/* Results */}
       <section className="pd-sec" id="results">
         <div className="wrap pd-results">
           <div>
-            <Head num="05" title={product.resultsTitle} lede={product.resultsLede} />
-            <Link className="btn btn--grad pd-results__btn" href={`/contact?type=quote&product=${product.name}`}>{t("Request the full trial report")}</Link>
+            <Head num={num(5)} title={product.resultsTitle} lede={product.resultsLede} />
+            <Link className="btn btn--grad pd-results__btn" href={`/contact?type=quote&product=${encodeURIComponent(product.name)}`}>{t("Request the full trial report")}</Link>
           </div>
 
           <div className="pd-evidence">
@@ -329,7 +343,7 @@ export default function ProductDetailPage({ product: source }) {
       <section className="pd-sec pd-sec--tint">
         <div className="wrap pd-split">
           <div id="downloads">
-            <Head num="06" title={t("Downloads")} />
+            <Head num={num(6)} title={t("Downloads")} />
             <div className="downloads">
               {[
                 ['brochure', 'Product brochure', 'Product brochure', 'file'],
@@ -357,7 +371,7 @@ export default function ProductDetailPage({ product: source }) {
           </div>
 
           <div id="faq" className="faq pd-faq">
-            <Head num="07" title={t("Questions about {name}", { name: product.name })} />
+            <Head num={num(7)} title={t("Questions about {name}", { name: product.name })} />
             {product.faqs.map((f, idx) => (
               <details key={idx} open={idx === 0}>
                 <summary>{f.q}</summary>
@@ -373,7 +387,7 @@ export default function ProductDetailPage({ product: source }) {
         <div className="wrap">
           <Head
             row
-            num="08"
+            num={num(8)}
             title={t("Often used with {name}", { name: product.name })}
             aside={<Link className="link-arrow" href="/products">{t("All products")}</Link>}
           />

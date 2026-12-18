@@ -5,9 +5,10 @@ import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { PRODUCTS_DATA } from '../data/products';
 import { Icon } from './icons';
+import WhatsAppContinue from './WhatsAppContinue';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PRODUCTS = ['TLTREAT', 'CURTECT-CRD', 'EKSIT-CRD', 'TLEGG', 'TLREPEAL', 'TL HEALER'];
+const PRODUCTS = ['TL TREAT', 'CURTECT-CRD', 'EKSIT-CRD', 'TL EGG', 'TL REPEAL', 'TL HEALER'];
 const EMPTY = { name: '', company: '', email: '', phone: '', country: '', business: '', flock: '', message: '', website: '', consent: false };
 
 // The product a visitor is looking at, so the form starts with it ticked.
@@ -104,7 +105,8 @@ export default function CtaSection() {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
             </span>
             <h2 id="enquiry-title">{t("Thank you. Your enquiry was sent and our team will reply within 48 hours or 2 working days.")}</h2>
-            <button type="button" className="btn btn--grad" onClick={close}>{t("Continue to the website")}</button>
+            <WhatsAppContinue name={form.name} company={form.company} about={['Free trial', ...products].join(', ')} />
+            <button type="button" className="btn btn--ghost" onClick={close}>{t("Continue to the website")}</button>
           </div>
         ) : (
           <form className="enq" onSubmit={submit} noValidate>

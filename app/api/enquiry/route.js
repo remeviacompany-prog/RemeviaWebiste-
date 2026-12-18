@@ -30,7 +30,7 @@ const FIELDS = [
 const escape = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Finds the document a visitor asked for, so its link can be emailed to them.
-const PRODUCT_SLUGS = { TLTREAT: 'tltreat', 'CURTECT-CRD': 'curtect-crd', 'EKSIT-CRD': 'eksit-crd', TLEGG: 'tlegg', 'TL HEALER': 'tl-healer', TLREPEAL: 'tlrepeal' };
+const PRODUCT_SLUGS = { 'TL TREAT': 'tltreat', 'CURTECT-CRD': 'curtect-crd', 'EKSIT-CRD': 'eksit-crd', 'TL EGG': 'tlegg', 'TL HEALER': 'tl-healer', 'TL REPEAL': 'tlrepeal' };
 const DOC_KINDS = { 'Product brochure': 'brochure', MSDS: 'msds', COA: 'coa', 'Research report': 'research' };
 const KIND_TITLES = { brochure: 'product brochure', msds: 'MSDS', coa: 'COA (Certificate of Analysis)', research: 'research report' };
 function documentFor(products, docLabel) {

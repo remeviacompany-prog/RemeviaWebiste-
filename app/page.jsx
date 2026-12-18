@@ -7,6 +7,7 @@ import BrandHero from './components/BrandHero';
 import FoodChain from './components/FoodChain';
 import MissionVision from './components/MissionVision';
 import ChallengeFinder from './components/ChallengeFinder';
+import CardVideo from './components/CardVideo';
 import ProgrammeBuilder from './components/ProgrammeBuilder';
 
 const icon = (paths) => (
@@ -29,12 +30,12 @@ const ACTIVES = [
 ];
 
 const SHELF = [
-  { cls: 't-treat', name: 'TLTREAT', href: '/products/tltreat', img: '/assets/img/tltreat.webp', cat: 'Gut health & growth', text: 'Replaces antibiotic growth promoters. Better FCR, lower mortality, stronger immunity.', chips: ['Feed powder', 'Broilers, layers'] },
-  { cls: 't-curtect', name: 'CURTECT-CRD', href: '/products/curtect-crd', img: '/assets/img/curtect-crd.webp', cat: 'Respiratory support', text: 'Eases breathing after vaccination, dust or heat stress. Relief in 24–48 hours.', chips: ['Water-soluble liquid', 'All poultry'] },
-  { cls: 't-eksit', name: 'EKSIT-CRD', href: '/products/eksit-crd', img: '/assets/img/eksit-crd.webp', cat: 'CRD & Mycoplasma', text: 'Curative properties against Mycoplasma Gallisepticum with superior zone of inhibition.', chips: ['Water-soluble liquid', 'Broilers, layers'] },
-  { cls: 't-egg', name: 'TLEGG', href: '/products/tlegg', img: '/assets/img/tlegg.webp', cat: 'Egg quality', text: 'Rich orange-yellow yolks from marigold carotenoids, even on low-maize diets.', chips: ['Feed powder', 'Layers'] },
-  { cls: 't-repeal', name: 'TLREPEAL', href: '/products/tlrepeal', img: '/assets/img/tlrepeal.webp', cat: 'Red mite control', text: 'Repels and controls avian red mites through drinking water or nest spraying.', chips: ['Water-soluble liquid', 'Layers, breeders'] },
-  { cls: 't-healer', name: 'TL HEALER', href: '/products/tl-healer', img: '/assets/img/tl-healer.webp', cat: 'Wounds & skin', text: 'Topical spray for septic and non-septic wounds. Also an excellent fly repellent.', chips: ['Topical spray', 'Livestock & poultry'] },
+  { cls: 't-treat', name: 'TL TREAT', href: '/products/tltreat', video: 'tl-treat-card', img: '/assets/img/tl-treat-birds.webp', cat: 'Gut health & growth', text: 'Replaces antibiotic growth promoters. Better FCR, lower mortality, stronger immunity.', chips: ['Feed powder', 'Broilers, layers'] },
+  { cls: 't-curtect', name: 'CURTECT-CRD', href: '/products/curtect-crd', video: 'curtect-crd-card', img: '/assets/img/curtect-crd.webp', cat: 'Respiratory support', text: 'Eases breathing after vaccination, dust or heat stress. Relief in 24–48 hours.', chips: ['Water-soluble liquid', 'All poultry'] },
+  { cls: 't-eksit', name: 'EKSIT-CRD', href: '/products/eksit-crd', img: '/assets/img/eksit-crd-hen.webp', cat: 'CRD & Mycoplasma', text: 'Curative properties against Mycoplasma Gallisepticum with superior zone of inhibition.', chips: ['Water-soluble liquid', 'Broilers, layers'] },
+  { cls: 't-egg', name: 'TL EGG', href: '/products/tlegg', video: 'tl-egg-card', img: '/assets/img/tl-egg-hen.webp', cat: 'Egg quality', text: 'Rich orange-yellow yolks from marigold carotenoids, even on low-maize diets.', chips: ['Feed powder', 'Layers'] },
+  { cls: 't-repeal', name: 'TL REPEAL', href: '/products/tlrepeal', video: 'tl-repeal-card', img: '/assets/img/tl-repeal-birds.webp', cat: 'Red mite control', text: 'Repels and controls avian red mites through drinking water or nest spraying.', chips: ['Water-soluble liquid', 'Layers, breeders'] },
+  { cls: 't-healer', name: 'TL HEALER', href: '/products/tl-healer', video: 'wound-spray-card', img: '/assets/img/tl-healer.webp', cat: 'Wounds & skin', text: 'Topical spray for septic and non-septic wounds. Also an excellent fly repellent.', chips: ['Topical spray', 'Livestock & poultry'] },
 ];
 
 const STEPS = [
@@ -65,7 +66,7 @@ export default function HomePage() {
           <div className="head head--row">
             <div className="head__text">
               <span className="eyebrow">{t("The range")}</span>
-              <h2>{t("One natural solution for every challenge on the farm")}</h2>
+              <h2>{t("Bioactive Natural Solutions for Every Farm Challenge")}</h2>
               <p className="lede">{t("Six targeted formulations across liquids and powders for broilers, layers, breeders and livestock.")}</p>
             </div>
             <Link className="btn btn--ghost" href="/products">{t("Compare all products")}</Link>
@@ -75,7 +76,9 @@ export default function HomePage() {
               <Link className={`pcard ${p.cls}`} href={p.href} key={p.name}>
                 <div className="pcard__media">
                   <span className="pcard__band" aria-hidden="true"><span>{p.name}</span></span>
-                  <img src={p.img} alt={p.name} loading="lazy" width="400" height="400" />
+                  {p.video
+                    ? <CardVideo name={p.video} alt={p.name} />
+                    : <img src={p.img} alt={p.name} loading="lazy" width="400" height="400" />}
                 </div>
                 <div className="pcard__body">
                   <span className="pcard__cat">{t(p.cat)}</span>

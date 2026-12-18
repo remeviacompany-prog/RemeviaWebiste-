@@ -12,13 +12,13 @@ const PRODUCTS = [
     cls: 't-treat',
     color: '#B5692A',
     tags: ['broilers', 'layers', 'gut'],
-    name: 'TLTREAT',
+    name: 'TL TREAT',
     kicker: 'NATURAL AGP REPLACER · GUT HEALTH & GROWTH',
     desc: 'The ultimate health enhancer for poultry. Spice extracts of ginger, turmeric, nutmeg and pepper stimulate immunity and replace antibiotic growth promoters.',
-    img: '/assets/img/tltreat.webp',
+    img: '/assets/img/tl-treat-birds.webp',
     href: '/products/tltreat',
     ticksCol1: [
-      '1 kg of TLTREAT delivers up to 15 kg additional meat',
+      '1 kg of TL TREAT delivers up to 15 kg additional meat',
       'Helps prevent coccidiosis with regular use'
     ],
     ticksCol2: [
@@ -63,7 +63,7 @@ const PRODUCTS = [
     name: 'EKSIT-CRD',
     kicker: 'CHRONIC RESPIRATORY DISEASE · ANTI-MYCOPLASMA',
     desc: 'Breakthrough synergy of Cinnamon, Curcuminoids, Eucalyptus, Mint, Oregano and Vasaka. Curative properties against resistant Mycoplasma Gallisepticum with superior zone of inhibition.',
-    img: '/assets/img/eksit-crd.webp',
+    img: '/assets/img/eksit-crd-hen.webp',
     href: '/products/eksit-crd',
     ticksCol1: [
       'Proven curative action against Mycoplasma Gallisepticum',
@@ -84,10 +84,10 @@ const PRODUCTS = [
     cls: 't-egg',
     color: '#7DBE3F',
     tags: ['layers', 'egg'],
-    name: 'TLEGG',
+    name: 'TL EGG',
     kicker: 'EGG YOLK COLOUR ENHANCER',
     desc: 'Carotenoids from marigold flowers and spice extracts turn yolks a rich orange-yellow, even on diets with less maize.',
-    img: '/assets/img/tlegg.webp',
+    img: '/assets/img/tl-egg-hen.webp',
     href: '/products/tlegg',
     ticksCol1: [
       'Deeper, consistent yolk colour',
@@ -108,10 +108,10 @@ const PRODUCTS = [
     cls: 't-repeal',
     color: '#D7262E',
     tags: ['layers', 'breeders', 'pest'],
-    name: 'TLREPEAL',
+    name: 'TL REPEAL',
     kicker: 'AVIAN RED MITE CONTROL',
     desc: 'A blend of basil, camphor, eucalyptus and D-limonene that protects flocks from avian red mites through water or nest spraying.',
-    img: '/assets/img/tlrepeal.webp',
+    img: '/assets/img/tl-repeal-birds.webp',
     href: '/products/tlrepeal',
     ticksCol1: [
       'Repels mites by smell and taste avoidance',
@@ -364,13 +364,13 @@ export default function ProductsPage() {
               marginBottom: '20px'
             }}>
               <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: '12px', padding: '14px 18px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', color: '#1D4ED8', letterSpacing: '.05em', display: 'block', marginBottom: '4px' }}>{t("Liquid Products (EKSIT · CURTECT-CRD · TLREPEAL · TL HEALER)")}</span>
+                <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', color: '#1D4ED8', letterSpacing: '.05em', display: 'block', marginBottom: '4px' }}>{t("Liquid Products (EKSIT · CURTECT-CRD · TL REPEAL · TL HEALER)")}</span>
                 <p style={{ margin: 0, fontSize: '14px', color: '#1E3A8A', lineHeight: 1.45 }}>
                   {rich(t("Supplied in heavy-duty <b>5 kg & 20 kg HMHDPE bottles/cans</b>. Standardized uniform container design with tamper-evident caps and distinct color-coded product labeling."))}
                 </p>
               </div>
               <div style={{ background: '#F7FEE7', border: '1px solid #D9F99D', borderRadius: '12px', padding: '14px 18px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', color: '#4D7C0F', letterSpacing: '.05em', display: 'block', marginBottom: '4px' }}>{t("Powder Premixes (TLTREAT · TLEGG)")}</span>
+                <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', color: '#4D7C0F', letterSpacing: '.05em', display: 'block', marginBottom: '4px' }}>{t("Powder Premixes (TL TREAT · TL EGG)")}</span>
                 <p style={{ margin: 0, fontSize: '14px', color: '#365314', lineHeight: 1.45 }}>
                   {rich(t("Packaged in moisture-resistant <b>50 kg PP woven outer laminated bags with inner HMHDPE liners</b> for automated feed mill micro-dosing and maximum free-flow shelf stability."))}
                 </p>
@@ -398,7 +398,7 @@ export default function ProductsPage() {
               <tbody>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
-                    <Link href="/products/tltreat" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TLTREAT</Link>
+                    <Link href="/products/tltreat" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TL TREAT</Link>
                   </td>
                   <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Broilers")}</td>
                   <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("1 kg / 1,000 kg feed")}</td>
@@ -407,7 +407,7 @@ export default function ProductsPage() {
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
-                    <Link href="/products/tltreat" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TLTREAT</Link>
+                    <Link href="/products/tltreat" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TL TREAT</Link>
                   </td>
                   <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Layers")}</td>
                   <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("2 kg / 1,000 kg feed")}</td>
@@ -443,7 +443,7 @@ export default function ProductsPage() {
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
-                    <Link href="/products/tlegg" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TLEGG</Link>
+                    <Link href="/products/tlegg" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TL EGG</Link>
                   </td>
                   <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Layers")}</td>
                   <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("1 kg / 1,000 kg feed")}</td>
@@ -452,7 +452,7 @@ export default function ProductsPage() {
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
-                    <Link href="/products/tlrepeal" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TLREPEAL</Link>
+                    <Link href="/products/tlrepeal" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TL REPEAL</Link>
                   </td>
                   <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("In water")}</td>
                   <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("150 ml / 1,000 L water")}</td>
@@ -461,7 +461,7 @@ export default function ProductsPage() {
                 </tr>
                 <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td data-label={t("PRODUCT")} style={{ padding: '16px 20px' }}>
-                    <Link href="/products/tlrepeal" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TLREPEAL</Link>
+                    <Link href="/products/tlrepeal" style={{ textDecoration: 'none', color: 'var(--ink)', fontWeight: 700 }}>TL REPEAL</Link>
                   </td>
                   <td data-label={t("USE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("Nest spray")}</td>
                   <td data-label={t("RATE")} style={{ padding: '16px 20px', color: 'var(--slate)' }}>{t("300 ml / 1,000 L water")}</td>

@@ -8,8 +8,8 @@ const FINDER = {
   growth: {
     cls: 't-treat',
     cat: 'Natural AGP replacer',
-    name: 'TLTREAT',
-    img: '/assets/img/tltreat.webp',
+    name: 'TL TREAT',
+    img: '/assets/img/tl-treat-birds.webp',
     href: '/products/tltreat',
     text: 'Spice extracts of ginger, turmeric, nutmeg and pepper stimulate immunity and replace antibiotic growth promoters. Use 1 kg per tonne of broiler feed from day 1 to 40.'
   },
@@ -25,23 +25,23 @@ const FINDER = {
     cls: 't-eksit',
     cat: 'Anti-Mycoplasma CRD solution',
     name: 'EKSIT-CRD',
-    img: '/assets/img/eksit-crd.webp',
+    img: '/assets/img/eksit-crd-hen.webp',
     href: '/products/eksit-crd',
     text: 'Cinnamon, Curcuminoids, Eucalyptus, Mint, Oregano and Vasaka fight resistant Mycoplasma Gallisepticum with superior zone of inhibition. Dose 200 ml / 1,000 L on a 2-days ON / 2-days OFF cycle.'
   },
   yolk: {
     cls: 't-egg',
     cat: 'Egg yolk colour enhancer',
-    name: 'TLEGG',
-    img: '/assets/img/tlegg.webp',
+    name: 'TL EGG',
+    img: '/assets/img/tl-egg-hen.webp',
     href: '/products/tlegg',
     text: 'Marigold carotenoids give yolks a rich orange-yellow colour, even on diets with less maize. Add 1 kg per tonne of layer feed.'
   },
   mites: {
     cls: 't-repeal',
     cat: 'Avian red mite control',
-    name: 'TLREPEAL',
-    img: '/assets/img/tlrepeal.webp',
+    name: 'TL REPEAL',
+    img: '/assets/img/tl-repeal-birds.webp',
     href: '/products/tlrepeal',
     text: 'Basil, camphor, eucalyptus and D-limonene repel and kill red mites. Rotate drinking-water use and nest spraying on alternate weeks.'
   },

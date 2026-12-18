@@ -10,6 +10,7 @@ const PAGES = [
   ['/products/tlrepeal', 0.8, 'monthly'],
   ['/products/tl-healer', 0.8, 'monthly'],
   ['/science', 0.7, 'monthly'],
+  ['/calculator', 0.7, 'monthly'],
   ['/about', 0.6, 'monthly'],
   ['/contact', 0.6, 'yearly'],
 ];
