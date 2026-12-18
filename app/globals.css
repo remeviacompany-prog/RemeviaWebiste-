@@ -10958,19 +10958,24 @@ body .split__arrow svg { animation: split-nudge 1.8s ease-in-out infinite; }
 .pcard__media .cardvid.is-playing video { opacity: 1; }
 .pcard:hover .cardvid video { scale: 1.06; }
 
-/* Products page: the whole wide video is shown in a rounded frame, nothing is cropped */
-.prow__media--video { padding: 18px; }
-.prow__media--video .cardvid {
-  position: relative; inset: auto; display: block; width: 100%; max-width: 640px; aspect-ratio: 16 / 9;
-  border-radius: 16px; box-shadow: 0 14px 30px -16px rgba(15, 27, 61, .35);
-}
+/* Products page: the video fills the whole picture side of the card, edge to edge. --focus keeps the animals in view */
+.prow__media--video { position: relative; padding: 0; overflow: hidden; }
+.prow__media--video .cardvid { inset: 0; }
 .prow__media .cardvid img, .prow__media .cardvid video {
   position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
-  object-fit: cover; filter: none; animation: none; transform: none !important; transition: opacity .3s;
+  object-fit: cover; object-position: var(--focus, 50%) 50%; filter: none; animation: none; transform: none !important; transition: opacity .3s;
 }
 .prow__media .cardvid video { opacity: 0; }
 .prow__media .cardvid.is-playing video { opacity: 1; }
-@media (min-width: 1081px) { .prow { grid-template-columns: 76px minmax(0, 460px) minmax(0, 1fr); } }
+@media (min-width: 1101px) {
+  .prow { grid-template-columns: 76px minmax(0, 1.08fr) minmax(0, 1fr); }
+  .prow__body { padding: 26px 32px !important; gap: 10px !important; }
+}
+@media (min-width: 981px) and (max-width: 1100px) {
+  .prow { grid-template-columns: 56px minmax(0, 1fr); }
+  .prow__band { grid-row: span 2; }
+}
+@media (max-width: 1100px) { .prow__media--video { aspect-ratio: 16 / 9; } }
 
 /* Calculator inside a product page */
 .pd .programme { padding-block: clamp(56px, 6vw, 88px); scroll-margin-top: 110px; }
