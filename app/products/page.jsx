@@ -18,6 +18,7 @@ const PRODUCTS = [
     desc: 'The ultimate health enhancer for poultry. Spice extracts of ginger, turmeric, nutmeg and pepper stimulate immunity and replace antibiotic growth promoters.',
     img: '/assets/img/tl-treat-birds.webp',
     video: 'tl-treat-card',
+    focus: '46%',
     href: '/products/tltreat',
     ticksCol1: [
       '1 kg of TL TREAT delivers up to 15 kg additional meat',
@@ -43,6 +44,7 @@ const PRODUCTS = [
     desc: 'Quick relief from respiratory distress caused by dust, heat or vaccination. Formulated with menthol, eucalyptus, rosemary, alpha-pinene and limonene.',
     img: '/assets/img/curtect-crd.webp',
     video: 'curtect-crd-card',
+    focus: '50%',
     href: '/products/curtect-crd',
     ticksCol1: [
       'Bronchodilator, expectorant and mucolytic action',
@@ -92,6 +94,7 @@ const PRODUCTS = [
     desc: 'Carotenoids from marigold flowers and spice extracts turn yolks a rich orange-yellow, even on diets with less maize.',
     img: '/assets/img/tl-egg-hen.webp',
     video: 'tl-egg-card',
+    focus: '34%',
     href: '/products/tlegg',
     ticksCol1: [
       'Deeper, consistent yolk colour',
@@ -117,6 +120,7 @@ const PRODUCTS = [
     desc: 'A blend of basil, camphor, eucalyptus and D-limonene that protects flocks from avian red mites through water or nest spraying.',
     img: '/assets/img/tl-repeal-birds.webp',
     video: 'tl-repeal-card',
+    focus: '72%',
     href: '/products/tlrepeal',
     ticksCol1: [
       'Repels mites by smell and taste avoidance',
@@ -142,6 +146,7 @@ const PRODUCTS = [
     desc: 'Natural spray for wounds, tick bites and skin injuries on livestock and birds. Cedarwood oil, curcumin, neem oil and terpineol.',
     img: '/assets/img/tl-healer.webp',
     video: 'wound-spray-card',
+    focus: '62%',
     href: '/products/tl-healer',
     ticksCol1: [
       'Works on septic and non-septic wounds',
@@ -209,7 +214,7 @@ export default function ProductsPage() {
                   </div>
 
                   {/* Product Media */}
-                  <div className={`prow__media ${p.video ? 'prow__media--video' : ''}`}>
+                  <div className={`prow__media ${p.video ? 'prow__media--video' : ''}`} style={{ '--focus': p.focus }}>
                     {p.video ? <CardVideo name={p.video} alt={p.name} /> : (
                     <img 
                       src={p.img} 
