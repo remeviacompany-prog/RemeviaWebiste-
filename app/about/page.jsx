@@ -77,7 +77,7 @@ export default function AboutPage() {
                 </svg>
               </span>
               <h3>{t("Nature as partner")}</h3>
-              <p>{t("We use the molecules plants already make, not synthetic copies.")}</p>
+              <p>{t("We use the molecules that plants naturally produce, not synthetic copies.")}</p>
             </div>
             <div className="card">
               <span className="card__icon">
@@ -110,9 +110,9 @@ export default function AboutPage() {
         <ol className="journey__line">
           {[
             ['sprout', 'Origin', "Remevia founded in God's Own Country, Kerala to pioneer botanical animal health"],
-            ['lab', 'R&D', 'TLTREAT developed and proven in field trials as an effective AGP alternative'],
-            ['layers', 'Portfolio', 'CURTECT-CRD, TLEGG, TLREPEAL and TL HEALER formulated and standardized'],
-            ['globe', 'Global', 'Expansion into Middle Eastern, South Asian and Southeast Asian export markets'],
+            ['lab', 'R&D', 'TL TREAT developed and proven in field trials as an effective AGP alternative'],
+            ['layers', 'Portfolio', 'CURTECT-CRD, TL EGG, TL REPEAL and TL HEALER formulated and standardized'],
+            ['globe', 'Global', 'Expansion into export markets across the Middle East, South Asia and South East Asia'],
           ].map(([icon, title, text], i) => (
             <li key={title} className="journey__step">
               <span className="journey__node"><Icon name={icon} size={22} /></span>
