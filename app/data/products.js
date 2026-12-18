@@ -3,15 +3,15 @@ export const PRODUCTS_DATA = {
     slug: 'tltreat',
     cls: 't-treat',
     band: 'AGP REPLACER',
-    name: 'TLTREAT',
+    name: 'TL TREAT',
     cat: 'Natural AGP Replacer · Health & Growth Enhancer',
     tagline: 'The Ultimate Health Enhancer For Your Poultry.',
     packagingType: 'powder',
     packagingBadge: '50 kg PP Woven Laminated Bag',
-    lede: 'A scientific blend of potent spice extracts including curcumin, ginger extract, turmeric oil, nutmeg extract and pepper extract. TLTREAT stimulates natural immunity, prevents coccidiosis, and replaces chemical antibiotic growth promoters (AGPs) across broilers and layers.',
-    img: '/assets/img/tltreat.webp',
+    lede: 'A scientific blend of potent spice extracts including curcumin, ginger extract, turmeric oil, nutmeg extract and pepper extract. TL TREAT stimulates natural immunity, prevents coccidiosis, and replaces chemical antibiotic growth promoters (AGPs) across broilers and layers.',
+    img: '/assets/img/tl-treat-birds.webp',
     keypoints: [
-      '1 kg of TLTREAT delivers 15 kg of additional meat',
+      '1 kg of TL TREAT delivers 15 kg of additional meat',
       'Regular use helps prevent coccidiosis',
       'Eliminates the need for antibiotic growth promoters (AGPs)',
       'Enhances natural immunity against bacterial, viral & fungal infections',
@@ -25,8 +25,8 @@ export const PRODUCTS_DATA = {
       { label: 'Field claim', val: '15 kg extra meat', highlight: true },
       { label: 'Packing', val: '50 kg laminated bag' }
     ],
-    whyChooseTitle: 'Why Leading Farms & Feed Mills Choose TLTREAT',
-    whyChooseLede: 'With global regulatory bans on AGPs and consumers demanding antibiotic-free poultry, TLTREAT keeps flock performance up while completely removing chemical antibiotics from the feed.',
+    whyChooseTitle: 'Why Leading Farms & Feed Mills Choose TL TREAT',
+    whyChooseLede: 'With global regulatory bans on AGPs and consumers demanding antibiotic-free poultry, TL TREAT keeps flock performance up while completely removing chemical antibiotics from the feed.',
     whyTicks: [
       'Potent immune system stimulant that boosts cell-mediated and humoral bird immunity',
       'Standardised natural spice extracts: Ginger, Turmeric, Nutmeg, Pepper, and Turmeric oil',
@@ -88,10 +88,10 @@ export const PRODUCTS_DATA = {
       { dt: 'Withdrawal', dd: 'Zero withdrawal period (0 days) before slaughter or egg collection' }
     ],
     rates: {
-      "Broilers at 1 kg/t": [1, "kg", "Tonnes of feed", "TLTREAT to mix into this feed"],
-      "Layers at 2 kg/t": [2, "kg", "Tonnes of feed", "TLTREAT to mix into this feed"]
+      "Broilers at 1 kg/t": [1, "kg", "Tonnes of feed", "TL TREAT to mix into this feed"],
+      "Layers at 2 kg/t": [2, "kg", "Tonnes of feed", "TL TREAT to mix into this feed"]
     },
-    resultsTitle: 'Controlled Trial: TLTREAT vs. Antibiotic Growth Promoters',
+    resultsTitle: 'Controlled Trial: TL TREAT vs. Antibiotic Growth Promoters',
     resultsLede: 'Commercial broiler trials across 40,000 birds demonstrate measurable improvements in final body weight, feed conversion ratio, and livability compared with standard chemical AGP controls.',
     resultsStats: [
       { val: '+15 kg', label: 'Extra meat per 1 kg inclusion' },
@@ -100,10 +100,10 @@ export const PRODUCTS_DATA = {
       { val: '0 Days', label: 'Residue withdrawal period' }
     ],
     faqs: [
-      { q: 'Can TLTREAT completely replace chemical antibiotic growth promoters?', a: 'Yes. TLTREAT is formulated as a natural, highly efficacious replacer for AGPs. Commercial trials demonstrate equivalent or superior growth rates and FCR without generating microbial resistance or leaving chemical residues.' },
-      { q: 'When should commercial layers be fed TLTREAT?', a: 'Include TLTREAT at 2 kg per tonne of layer feed continuously from the 50th week onwards. This sustains peak laying persistence, strengthens eggshell integrity, and enhances flock longevity during extended laying.' },
-      { q: 'Does TLTREAT help prevent coccidiosis in broilers?', a: 'Yes. Regular dietary inclusion from Day 1 creates a protective environment along the intestinal mucosa, suppressing Eimeria sporozoite mobility and significantly reducing the incidence of coccidial lesions.' },
-      { q: 'Is TLTREAT heat-stable during feed pelleting and extrusion?', a: 'Yes. The active botanical polyphenols and essential oil fractions are bound within an inert plant matrix, maintaining full biological activity through standard commercial pelleting temperatures up to 85°C.' }
+      { q: 'Can TL TREAT completely replace chemical antibiotic growth promoters?', a: 'Yes. TL TREAT is formulated as a natural, highly efficacious replacer for AGPs. Commercial trials demonstrate equivalent or superior growth rates and FCR without generating microbial resistance or leaving chemical residues.' },
+      { q: 'When should commercial layers be fed TL TREAT?', a: 'Include TL TREAT at 2 kg per tonne of layer feed continuously from the 50th week onwards. This sustains peak laying persistence, strengthens eggshell integrity, and enhances flock longevity during extended laying.' },
+      { q: 'Does TL TREAT help prevent coccidiosis in broilers?', a: 'Yes. Regular dietary inclusion from Day 1 creates a protective environment along the intestinal mucosa, suppressing Eimeria sporozoite mobility and significantly reducing the incidence of coccidial lesions.' },
+      { q: 'Is TL TREAT heat-stable during feed pelleting and extrusion?', a: 'Yes. The active botanical polyphenols and essential oil fractions are bound within an inert plant matrix, maintaining full biological activity through standard commercial pelleting temperatures up to 85°C.' }
     ],
     related: ['curtect-crd', 'eksit-crd', 'tlegg']
   },
@@ -226,7 +226,7 @@ export const PRODUCTS_DATA = {
     packagingType: 'liquid',
     packagingBadge: '5 kg & 20 kg HMHDPE Liquid Bottle',
     lede: 'A scientific breakthrough formulated through dedicated research, live-culture trials, and extensive successful field evaluations. EKSIT-CRD unleashes a powerful synergistic blend of Essential Oils of Cinnamon, Curcuminoids, Eucalyptus, Mint, Oregano, and Vasaka to demonstrate proven curative properties against resistant Mycoplasma Gallisepticum.',
-    img: '/assets/img/eksit-crd.webp',
+    img: '/assets/img/eksit-crd-hen.webp',
     keypoints: [
       'Demonstrates proven curative properties against Mycoplasma Gallisepticum',
       'Superior zone of inhibition in Agar Well Diffusion studies against resistant strains',
@@ -335,13 +335,13 @@ export const PRODUCTS_DATA = {
     slug: 'tlrepeal',
     cls: 't-repeal',
     band: 'MITE CONTROL',
-    name: 'TLREPEAL',
+    name: 'TL REPEAL',
     cat: 'Avian Red Mite Solution · 100% Botanical Remedy',
     tagline: 'All-Natural Remedy For Avian Red Mites in Birds!',
     packagingType: 'liquid',
     packagingBadge: '5 kg & 20 kg HMHDPE Liquid Bottle',
-    lede: 'An all-natural remedy for avian red mites (Dermanyssus gallinae) formulated from plant-based essential and fixed oils. TLREPEAL provides long-term protection and flexible dual treatment through flock drinking water or direct perimeter nest spraying.',
-    img: '/assets/img/tlrepeal.webp',
+    lede: 'An all-natural remedy for avian red mites (Dermanyssus gallinae) formulated from plant-based essential and fixed oils. TL REPEAL provides long-term protection and flexible dual treatment through flock drinking water or direct perimeter nest spraying.',
+    img: '/assets/img/tl-repeal-birds.webp',
     keypoints: [
       'Natural solution against avian red mites (Dermanyssus gallinae)',
       'Dual application: in drinking water or as a nest/perimeter spray',
@@ -358,8 +358,8 @@ export const PRODUCTS_DATA = {
       { label: 'External', val: '300 ml / 1,000 L spray', highlight: true },
       { label: 'Packing', val: '5 kg & 20 kg HMHDPE cans' }
     ],
-    whyChooseTitle: 'Why Commercial Layer & Breeder Farms Choose TLREPEAL',
-    whyChooseLede: 'Avian red mites feed on birds at night, causing anemia, restlessness, drop in lay rates, and blood-stained eggs. Chemical pesticides pose resistance and worker toxicity risks. TLREPEAL stops the cycle naturally.',
+    whyChooseTitle: 'Why Commercial Layer & Breeder Farms Choose TL REPEAL',
+    whyChooseLede: 'Avian red mites feed on birds at night, causing anemia, restlessness, drop in lay rates, and blood-stained eggs. Chemical pesticides pose resistance and worker toxicity risks. TL REPEAL stops the cycle naturally.',
     whyTicks: [
       'Blend of plant-based essential and fixed oils: Basil, Camphor, Eucalyptus, D-Limonene',
       'Fourfold mode of action: Gustatory avoidance, olfactory repellency, contact and vapor toxicity',
@@ -419,8 +419,8 @@ export const PRODUCTS_DATA = {
       { dt: 'Egg withdrawal', dd: 'Zero withdrawal period (0 days) — no eggs need to be discarded' }
     ],
     rates: {
-      "Drinking water (150 ml per 1,000 L)": [0.15, "ml", "Litres of drinking water", "TLREPEAL for this water"],
-      "Nest spray (300 ml per 1,000 L)": [0.3, "ml", "Litres of spray water", "TLREPEAL for this spray"]
+      "Drinking water (150 ml per 1,000 L)": [0.15, "ml", "Litres of drinking water", "TL REPEAL for this water"],
+      "Nest spray (300 ml per 1,000 L)": [0.3, "ml", "Litres of spray water", "TL REPEAL for this spray"]
     },
     resultsTitle: 'Mite Trap Population Reduction Field Trial',
     resultsLede: 'Corrugated cardboard mite trap assessments in commercial poultry houses showed an 85% drop in adult and nymph Dermanyssus gallinae counts after two treatment cycles.',
@@ -431,9 +431,9 @@ export const PRODUCTS_DATA = {
       { val: '100%', label: 'Worker safe, non-toxic' }
     ],
     faqs: [
-      { q: 'Do eggs need to be discarded during or after TLREPEAL treatment?', a: 'No. TLREPEAL is 100% plant-based and non-toxic. It leaves zero chemical residues in table eggs or poultry meat, so eggs can be collected and sold without interruption.' },
-      { q: 'How should the alternating feeding cycle be managed?', a: 'We recommend administering TLREPEAL through the drinking water at 150 ml / 1,000 L during Week 1, and spraying the nest boxes, slats, and wall crevices with 300 ml / 1,000 L during Week 2, repeating this alternate-week cycle for optimal protection.' },
-      { q: 'Can red mites develop resistance against TLREPEAL?', a: 'Because TLREPEAL combines multiple synergistic botanical actives acting across different biological pathways (olfactory, gustatory, contact, and vapor), the probability of mites developing resistance is exceptionally low.' }
+      { q: 'Do eggs need to be discarded during or after TL REPEAL treatment?', a: 'No. TL REPEAL is 100% plant-based and non-toxic. It leaves zero chemical residues in table eggs or poultry meat, so eggs can be collected and sold without interruption.' },
+      { q: 'How should the alternating feeding cycle be managed?', a: 'We recommend administering TL REPEAL through the drinking water at 150 ml / 1,000 L during Week 1, and spraying the nest boxes, slats, and wall crevices with 300 ml / 1,000 L during Week 2, repeating this alternate-week cycle for optimal protection.' },
+      { q: 'Can red mites develop resistance against TL REPEAL?', a: 'Because TL REPEAL combines multiple synergistic botanical actives acting across different biological pathways (olfactory, gustatory, contact, and vapor), the probability of mites developing resistance is exceptionally low.' }
     ],
     related: ['tltreat', 'tlegg', 'curtect-crd']
   },
@@ -547,13 +547,13 @@ export const PRODUCTS_DATA = {
     slug: 'tlegg',
     cls: 't-egg',
     band: 'EGG QUALITY',
-    name: 'TLEGG',
+    name: 'TL EGG',
     cat: 'Egg Yolk Colour Enhancer · Natural Carotenoid Premix',
     tagline: 'Your Answer to Colourful, Nutritious Eggs!',
     packagingType: 'powder',
     packagingBadge: '50 kg PP Woven Laminated Bag',
-    lede: 'A specialized nutritional feed premix powder loaded with natural carotenoids from marigold flowers, spice extracts, and stabilizers. TLEGG enriches egg yolk colour into a rich golden orange-yellow while supporting human eye cornea health through natural bioavailable lutein and zeaxanthin.',
-    img: '/assets/img/tlegg.webp',
+    lede: 'A specialized nutritional feed premix powder loaded with natural carotenoids from marigold flowers, spice extracts, and stabilizers. TL EGG enriches egg yolk colour into a rich golden orange-yellow while supporting human eye cornea health through natural bioavailable lutein and zeaxanthin.',
+    img: '/assets/img/tl-egg-hen.webp',
     keypoints: [
       'Loaded with carotenoids from marigold flowers and active spice extracts',
       'Turns egg yolk into an appealing, uniform golden orange-yellow colour',
@@ -570,8 +570,8 @@ export const PRODUCTS_DATA = {
       { label: 'Source', val: 'Marigold carotenoids', highlight: true },
       { label: 'Packing', val: '50 kg laminated bag' }
     ],
-    whyChooseTitle: 'Why Commercial Egg Producers Choose TLEGG',
-    whyChooseLede: 'Consumers, pastry chefs, and supermarkets pay premium prices for rich golden yolks. TLEGG delivers consistent DSM fan scores (11–13) naturally, giving feed formulators flexibility to use economical alternative grains.',
+    whyChooseTitle: 'Why Commercial Egg Producers Choose TL EGG',
+    whyChooseLede: 'Consumers, pastry chefs, and supermarkets pay premium prices for rich golden yolks. TL EGG delivers consistent DSM fan scores (11–13) naturally, giving feed formulators flexibility to use economical alternative grains.',
     whyTicks: [
       'Natural lutein and zeaxanthin extracted from selected marigold (Tagetes erecta) flowers',
       'Consistently reaches target DSM Yolk Color Fan ratings (11–13) within 10–14 days',
@@ -629,8 +629,8 @@ export const PRODUCTS_DATA = {
       { dt: 'Egg withdrawal', dd: 'Zero withdrawal period (0 days) — pure botanical nutrition' }
     ],
     rates: {
-      "Layers at 1 kg/t (Standard)": [1, "kg", "Tonnes of feed", "TLEGG to mix into this feed"],
-      "Layers at 1.5 kg/t (Low-maize diet)": [1.5, "kg", "Tonnes of feed", "TLEGG to mix into this feed"]
+      "Layers at 1 kg/t (Standard)": [1, "kg", "Tonnes of feed", "TL EGG to mix into this feed"],
+      "Layers at 1.5 kg/t (Low-maize diet)": [1.5, "kg", "Tonnes of feed", "TL EGG to mix into this feed"]
     },
     resultsTitle: 'Roche / DSM Yolk Color Fan Progression',
     resultsLede: 'Controlled field evaluations in commercial layer houses confirm an increase of 3 to 4 points on the Roche/DSM yolk color fan within 10 to 14 days of inclusion.',
@@ -641,9 +641,9 @@ export const PRODUCTS_DATA = {
       { val: '0 Days', label: 'Residue withdrawal period' }
     ],
     faqs: [
-      { q: 'How quickly does egg yolk color improve after adding TLEGG?', a: 'Visible color enhancement begins within 4 to 5 days as newly developed yolk rings receive the deposited carotenoids. Full target color saturation (DSM 11–13) is reached within 10 to 14 days of continuous feeding.' },
-      { q: 'Can TLEGG maintain yolk color when maize is reduced in the diet?', a: 'Yes. Feed formulators frequently substitute yellow maize with wheat, broken rice, or sorghum to lower ration costs. Adding 1.0 to 1.5 kg of TLEGG per tonne of feed fully compensates for the lost corn xanthophylls, maintaining a consistent rich golden-orange yolk.' },
-      { q: 'Does TLEGG alter egg flavour, aroma, or baking properties?', a: 'Not at all. TLEGG contains pure botanical carotenoid esters that deposit odorless and tasteless into yolk fat, leaving the fresh flavor and foaming/emulsifying properties of eggs completely intact.' }
+      { q: 'How quickly does egg yolk color improve after adding TL EGG?', a: 'Visible color enhancement begins within 4 to 5 days as newly developed yolk rings receive the deposited carotenoids. Full target color saturation (DSM 11–13) is reached within 10 to 14 days of continuous feeding.' },
+      { q: 'Can TL EGG maintain yolk color when maize is reduced in the diet?', a: 'Yes. Feed formulators frequently substitute yellow maize with wheat, broken rice, or sorghum to lower ration costs. Adding 1.0 to 1.5 kg of TL EGG per tonne of feed fully compensates for the lost corn xanthophylls, maintaining a consistent rich golden-orange yolk.' },
+      { q: 'Does TL EGG alter egg flavour, aroma, or baking properties?', a: 'Not at all. TL EGG contains pure botanical carotenoid esters that deposit odorless and tasteless into yolk fat, leaving the fresh flavor and foaming/emulsifying properties of eggs completely intact.' }
     ],
     related: ['tltreat', 'curtect-crd', 'tlrepeal']
   }

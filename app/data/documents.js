@@ -17,7 +17,7 @@ export const DOCUMENTS = {
     { kind: 'brochure', file: 'docs/tltreat/TLTREAT-Brochure.pdf' },
     { kind: 'msds', file: 'docs/tltreat/TLTREAT-MSDS.pdf' },
     { kind: 'coa', file: 'docs/tltreat/TLTREAT-COA.pdf' },
-    { kind: 'research', file: 'docs/tltreat/TLTREAT-Research-Report.pdf', title: 'TLTREAT research report', gated: true },
+    { kind: 'research', file: 'docs/tltreat/TLTREAT-Research-Report.pdf', title: 'TL TREAT research report', gated: true },
   ],
   'curtect-crd': [
     { kind: 'msds', file: 'docs/curtect-crd/CURTECT-CRD-MSDS.pdf' },
@@ -30,7 +30,7 @@ export const DOCUMENTS = {
     { kind: 'brochure', file: 'docs/tlegg/TLEGG-Brochure.pdf' },
     { kind: 'msds', file: 'docs/tlegg/TLEGG-MSDS.pdf' },
     // COA: not on the site yet (shows "On request").
-    { kind: 'research', file: 'docs/tlegg/TLEGG-Egg-Yolk-Colour-Trial-Report.pdf', title: 'TLEGG egg yolk colour trial report', gated: true },
+    { kind: 'research', file: 'docs/tlegg/TLEGG-Egg-Yolk-Colour-Trial-Report.pdf', title: 'TL EGG egg yolk colour trial report', gated: true },
   ],
   'tl-healer': [
     { kind: 'brochure', file: 'docs/tl-healer/TL-HEALER-Brochure.pdf' },
