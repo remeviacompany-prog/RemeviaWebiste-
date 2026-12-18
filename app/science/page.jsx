@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import PageHero from '../components/PageHero';
 import SynergyDuel from '../components/SynergyDuel';
+import ProgrammeBuilder from '../components/ProgrammeBuilder';
 import { Icon } from '../components/icons';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -52,7 +53,7 @@ export default function SciencePage() {
               <span className="ing__mol">{t("Curcuminoids")}</span>
               <p>{t("Anti-inflammatory, antioxidant and tissue-protective spice active.")}</p>
               <div className="ing__used">
-                <Link className="t-treat" href="/products/tltreat">TLTREAT</Link>
+                <Link className="t-treat" href="/products/tltreat">TL TREAT</Link>
                 <Link className="t-eksit" href="/products/eksit-crd">EKSIT-CRD</Link>
                 <Link className="t-healer" href="/products/tl-healer">TL HEALER</Link>
               </div>
@@ -63,7 +64,7 @@ export default function SciencePage() {
               <span className="ing__mol">{t("Gingerols, myristicin")}</span>
               <p>{t("Spice extracts that support digestion, gut immunity and FCR.")}</p>
               <div className="ing__used">
-                <Link className="t-treat" href="/products/tltreat">TLTREAT</Link>
+                <Link className="t-treat" href="/products/tltreat">TL TREAT</Link>
               </div>
             </article>
 
@@ -72,7 +73,7 @@ export default function SciencePage() {
               <span className="ing__mol">{t("Lutein carotenoids")}</span>
               <p>{t("Fat-soluble pigments and antioxidants that colour the yolk and protect human eye cornea.")}</p>
               <div className="ing__used">
-                <Link className="t-egg" href="/products/tlegg">TLEGG</Link>
+                <Link className="t-egg" href="/products/tlegg">TL EGG</Link>
               </div>
             </article>
 
@@ -83,7 +84,7 @@ export default function SciencePage() {
               <div className="ing__used">
                 <Link className="t-curtect" href="/products/curtect-crd">CURTECT-CRD</Link>
                 <Link className="t-eksit" href="/products/eksit-crd">EKSIT-CRD</Link>
-                <Link className="t-repeal" href="/products/tlrepeal">TLREPEAL</Link>
+                <Link className="t-repeal" href="/products/tlrepeal">TL REPEAL</Link>
               </div>
             </article>
 
@@ -111,7 +112,7 @@ export default function SciencePage() {
               <p>{t("Terpenes with antimicrobial, antioxidant and decongestant action.")}</p>
               <div className="ing__used">
                 <Link className="t-curtect" href="/products/curtect-crd">CURTECT-CRD</Link>
-                <Link className="t-repeal" href="/products/tlrepeal">TLREPEAL</Link>
+                <Link className="t-repeal" href="/products/tlrepeal">TL REPEAL</Link>
               </div>
             </article>
 
@@ -120,7 +121,7 @@ export default function SciencePage() {
               <span className="ing__mol">{t("Estragole, camphor")}</span>
               <p>{t("Strong-smelling oils that repel mites through smell and contact.")}</p>
               <div className="ing__used">
-                <Link className="t-repeal" href="/products/tlrepeal">TLREPEAL</Link>
+                <Link className="t-repeal" href="/products/tlrepeal">TL REPEAL</Link>
               </div>
             </article>
 
@@ -210,7 +211,7 @@ export default function SciencePage() {
               </div>
             </div>
             <div className="syn t-repeal">
-              <div className="syn__head"><h3>TLREPEAL</h3><span>{t("4 modes against mites")}</span></div>
+              <div className="syn__head"><h3>TL REPEAL</h3><span>{t("4 modes against mites")}</span></div>
               <div className="syn__body">
                 <span>{t("Taste avoidance")}</span>
                 <span>{t("Smell repellency")}</span>
@@ -221,6 +222,9 @@ export default function SciencePage() {
           </div>
         </div>
       </section>
+
+      {/* Same programme calculator as the homepage */}
+      <ProgrammeBuilder />
 
       {/* Quality Control */}
       <section className="section qc" id="quality">
