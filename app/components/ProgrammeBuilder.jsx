@@ -131,7 +131,7 @@ const FLOCKS = {
 // that the farmer can move. schedule() lays the label pattern over whatever range is chosen.
 const PLANS = {
   tltreat: {
-    name: 'TLTREAT', cls: 't-treat', goal: 'Gut health & growth',
+    name: 'TL TREAT', cls: 't-treat', goal: 'Gut health & growth',
     range: (flock) => (flock === 'broiler' ? [1, 40] : flock === 'breeder' ? [18, 100] : [50, 100]),
     schedule: (flock, [from, to]) => {
       if (flock === 'broiler') return { span: [from, to], note: 'From Day 1 to 40th Day continuously in feed mash or pellets' };
@@ -158,13 +158,13 @@ const PLANS = {
     rate: () => ({ kind: 'water', mlPerLitre: 0.2 }),
   },
   tlegg: {
-    name: 'TLEGG', cls: 't-egg', goal: 'Egg quality',
+    name: 'TL EGG', cls: 't-egg', goal: 'Egg quality',
     range: () => [14, 100],
     schedule: (flock, [from, to]) => ({ span: weekSpan(from, to), note: 'Added to layer mash feed from 14th week and continued till the end of egg laying. The hen builds the yolk about 30 days before her first egg, so yolks are golden from the very first egg' }),
     rate: () => ({ kind: 'feed', min: 1, max: 1 }),
   },
   repeal: {
-    name: 'TLREPEAL', cls: 't-repeal', goal: 'Red mite control',
+    name: 'TL REPEAL', cls: 't-repeal', goal: 'Red mite control',
     // Red mites matter once the birds are in lay, so from week 19: water one week, perimeter spray the next.
     range: () => [19, 100],
     schedule: (flock, [from, to]) => ({
@@ -194,11 +194,21 @@ const clampNumber = (raw, fallback) => {
   return Number.isFinite(value) && value > 0 ? value : fallback;
 };
 
-export default function ProgrammeBuilder() {
+// Product page slugs and their calculator plans. TL HEALER is sprayed on as needed, so it has no dose to work out.
+const PLAN_BY_SLUG = { tltreat: 'tltreat', 'curtect-crd': 'curtect', 'eksit-crd': 'eksit', tlegg: 'tlegg', tlrepeal: 'repeal' };
+export const hasCalculator = (slug) => Boolean(PLAN_BY_SLUG[slug]);
+
+/**
+ * The flock calculator. With `slug` it works out that one product only and offers just the flocks it is
+ * used for. `head` replaces the standard heading (null for none).
+ */
+export default function ProgrammeBuilder({ slug, head }) {
   const { t } = useLanguage();
-  const [flockKey, setFlockKey] = useState('broiler');
+  const only = PLAN_BY_SLUG[slug];
+  const flockKeys = Object.keys(FLOCKS).filter((key) => !only || FLOCKS[key].products.includes(only));
+  const [flockKey, setFlockKey] = useState(flockKeys[0]);
   const [birds, setBirds] = useState('10000');
-  const [selected, setSelected] = useState(FLOCKS.broiler.defaults);
+  const [selected, setSelected] = useState(only ? [only] : FLOCKS.broiler.defaults);
   const [ratio, setRatio] = useState(2);
   // Dosing range the farmer typed per product, as raw text so the fields can be edited freely.
   const [ranges, setRanges] = useState({});
@@ -207,7 +217,7 @@ export default function ProgrammeBuilder() {
 
   const changeFlock = (key) => {
     setFlockKey(key);
-    setSelected(FLOCKS[key].defaults);
+    setSelected(only ? [only] : FLOCKS[key].defaults);
     setRanges({});
   };
 
@@ -259,7 +269,7 @@ export default function ProgrammeBuilder() {
       let sheet = null;
 
       if (rate.kind === 'feed') {
-        // Only the feed eaten in the product's own weeks (TLEGG from week 14, TLTREAT from week 50, ...).
+        // Only the feed eaten in the product's own weeks (TL EGG from week 14, TL TREAT from week 50, ...).
         const tonnes = schedule.span
           ? (birdCount * feedGramsBetween(flockKey, ...schedule.span)) / 1000000
           : feedTonnes;
@@ -351,7 +361,7 @@ export default function ProgrammeBuilder() {
     return {
       rows,
       feedTonnes,
-      // Remevia's field claim: 1 kg of TLTREAT (the dose for 1 tonne of feed) delivers up to 15 kg of additional meat.
+      // Remevia's field claim: 1 kg of TL TREAT (the dose for 1 tonne of feed) delivers up to 15 kg of additional meat.
       extraMeat: flockKey === 'broiler' && selected.includes('tltreat') ? feedTonnes * 15 : 0,
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -371,11 +381,13 @@ export default function ProgrammeBuilder() {
   return (
     <section className="programme section" id="programme">
       <div className="wrap">
-        <div className="head">
-          <span className="eyebrow eyebrow--light">{t("Flock Programme Builder")}</span>
-          <h2>{t("Plan your antibiotic-free programme in under a minute")}</h2>
-          <p className="lede">{t("Enter your flock and pick your products. Get a day-by-day dosing calendar and the quantities to order, worked out from Remevia label rates.")}</p>
-        </div>
+        {head === undefined ? (
+          <div className="head">
+            <span className="eyebrow eyebrow--light">{t("Flock Programme Builder")}</span>
+            <h2>{t("Plan your antibiotic-free programme in under a minute")}</h2>
+            <p className="lede">{t("Enter your flock and pick your products. Get a day-by-day dosing calendar and the quantities to order, worked out from Remevia label rates.")}</p>
+          </div>
+        ) : head}
 
         <div className="builder">
           <form className="builder__inputs" onSubmit={(e) => e.preventDefault()}>
@@ -384,8 +396,8 @@ export default function ProgrammeBuilder() {
               <label className="field">
                 {t("Flock type")}
                 <select className="builder__select" value={flockKey} onChange={(e) => changeFlock(e.target.value)}>
-                  {Object.entries(FLOCKS).map(([key, value]) => (
-                    <option key={key} value={key}>{t(value.label)}</option>
+                  {flockKeys.map((key) => (
+                    <option key={key} value={key}>{t(FLOCKS[key].label)}</option>
                   ))}
                 </select>
               </label>
@@ -395,7 +407,7 @@ export default function ProgrammeBuilder() {
               </label>
             </fieldset>
 
-            <fieldset>
+            {!only && <fieldset>
               <legend>{t("2. Select products")}</legend>
               <div className="builder__goals">
                 {flock.products.map((key) => {
@@ -411,11 +423,11 @@ export default function ProgrammeBuilder() {
                   );
                 })}
               </div>
-            </fieldset>
+            </fieldset>}
 
-            {!flock.noFeed && (
+            {!flock.noFeed && (!only || PLANS[only].rate(flockKey).kind === 'water') && (
               <fieldset>
-                <legend>{t("3. Water intake")}</legend>
+                <legend>{only ? t("3. Water intake").replace('3', '2') : t("3. Water intake")}</legend>
                 <label className="field">
                   {t("Feed-to-water ratio")}
                   <select className="builder__select" value={ratio} onChange={(e) => setRatio(Number(e.target.value))}>
@@ -617,7 +629,7 @@ export default function ProgrammeBuilder() {
                 {plan.extraMeat > 0 && (
                   <p className="builder__claim">
                     <bdi>+15 kg</bdi>{' '}
-                    {t("potential extra meat, based on the Remevia field claim for TLTREAT at 1 kg per tonne")}
+                    {t("potential extra meat, based on the Remevia field claim for TL TREAT at 1 kg per tonne")}
                     <small>{t("For this flock:")} <bdi>+{number(plan.extraMeat)} kg</bdi></small>
                   </p>
                 )}

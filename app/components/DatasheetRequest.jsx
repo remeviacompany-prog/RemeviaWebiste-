@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { Icon } from './icons';
+import WhatsAppContinue from './WhatsAppContinue';
 
 const EVENT = 'remevia:datasheet';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -203,12 +204,14 @@ export default function DatasheetRequest() {
               <a className="btn btn--grad" href={request.file} target="_blank" rel="noopener" download>
                 <Icon name="download" size={18} /> {t("Download {doc}", { doc: t(request.doc) })}
               </a>
+              <WhatsAppContinue name={form.name} company={form.company} about={[request.product, request.doc].filter(Boolean).join(' · ')} />
               <button type="button" className="btn btn--ghost" onClick={close}>{t("Continue to the website")}</button>
             </>
           ) : (
             <>
               <h2 id="sheet-title">{t("Thank you. We will send the document to your WhatsApp shortly.")}</h2>
-              <button type="button" className="btn btn--grad" onClick={close}>{t("Continue to the website")}</button>
+              <WhatsAppContinue name={form.name} company={form.company} about={[request.product, request.doc].filter(Boolean).join(' · ')} />
+              <button type="button" className="btn btn--ghost" onClick={close}>{t("Continue to the website")}</button>
             </>
           )}
         </div>
