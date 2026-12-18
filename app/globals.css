@@ -10958,6 +10958,20 @@ body .split__arrow svg { animation: split-nudge 1.8s ease-in-out infinite; }
 .pcard__media .cardvid.is-playing video { opacity: 1; }
 .pcard:hover .cardvid video { scale: 1.06; }
 
+/* Products page: the whole wide video is shown in a rounded frame, nothing is cropped */
+.prow__media--video { padding: 18px; }
+.prow__media--video .cardvid {
+  position: relative; inset: auto; display: block; width: 100%; max-width: 640px; aspect-ratio: 16 / 9;
+  border-radius: 16px; box-shadow: 0 14px 30px -16px rgba(15, 27, 61, .35);
+}
+.prow__media .cardvid img, .prow__media .cardvid video {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  object-fit: cover; filter: none; animation: none; transform: none !important; transition: opacity .3s;
+}
+.prow__media .cardvid video { opacity: 0; }
+.prow__media .cardvid.is-playing video { opacity: 1; }
+@media (min-width: 1081px) { .prow { grid-template-columns: 76px minmax(0, 460px) minmax(0, 1fr); } }
+
 /* Calculator inside a product page */
 .pd .programme { padding-block: clamp(56px, 6vw, 88px); scroll-margin-top: 110px; }
 .pd .programme .pd-head { margin-bottom: 20px; }

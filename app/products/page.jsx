@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import PageHero from '../components/PageHero';
+import CardVideo from '../components/CardVideo';
 import { DatasheetButton, ViewDetailsButton } from '../components/DatasheetRequest';
 import { rich, useLanguage } from '../context/LanguageContext';
 
@@ -16,6 +17,7 @@ const PRODUCTS = [
     kicker: 'NATURAL AGP REPLACER · GUT HEALTH & GROWTH',
     desc: 'The ultimate health enhancer for poultry. Spice extracts of ginger, turmeric, nutmeg and pepper stimulate immunity and replace antibiotic growth promoters.',
     img: '/assets/img/tl-treat-birds.webp',
+    video: 'tl-treat-card',
     href: '/products/tltreat',
     ticksCol1: [
       '1 kg of TL TREAT delivers up to 15 kg additional meat',
@@ -40,6 +42,7 @@ const PRODUCTS = [
     kicker: 'RESPIRATORY SUPPORT',
     desc: 'Quick relief from respiratory distress caused by dust, heat or vaccination. Formulated with menthol, eucalyptus, rosemary, alpha-pinene and limonene.',
     img: '/assets/img/curtect-crd.webp',
+    video: 'curtect-crd-card',
     href: '/products/curtect-crd',
     ticksCol1: [
       'Bronchodilator, expectorant and mucolytic action',
@@ -88,6 +91,7 @@ const PRODUCTS = [
     kicker: 'EGG YOLK COLOUR ENHANCER',
     desc: 'Carotenoids from marigold flowers and spice extracts turn yolks a rich orange-yellow, even on diets with less maize.',
     img: '/assets/img/tl-egg-hen.webp',
+    video: 'tl-egg-card',
     href: '/products/tlegg',
     ticksCol1: [
       'Deeper, consistent yolk colour',
@@ -112,6 +116,7 @@ const PRODUCTS = [
     kicker: 'AVIAN RED MITE CONTROL',
     desc: 'A blend of basil, camphor, eucalyptus and D-limonene that protects flocks from avian red mites through water or nest spraying.',
     img: '/assets/img/tl-repeal-birds.webp',
+    video: 'tl-repeal-card',
     href: '/products/tlrepeal',
     ticksCol1: [
       'Repels mites by smell and taste avoidance',
@@ -136,6 +141,7 @@ const PRODUCTS = [
     kicker: 'WOUNDS & TICK BITES',
     desc: 'Natural spray for wounds, tick bites and skin injuries on livestock and birds. Cedarwood oil, curcumin, neem oil and terpineol.',
     img: '/assets/img/tl-healer.webp',
+    video: 'wound-spray-card',
     href: '/products/tl-healer',
     ticksCol1: [
       'Works on septic and non-septic wounds',
@@ -203,7 +209,8 @@ export default function ProductsPage() {
                   </div>
 
                   {/* Product Media */}
-                  <div className="prow__media">
+                  <div className={`prow__media ${p.video ? 'prow__media--video' : ''}`}>
+                    {p.video ? <CardVideo name={p.video} alt={p.name} /> : (
                     <img 
                       src={p.img} 
                       alt={p.name} 
@@ -212,6 +219,7 @@ export default function ProductsPage() {
                       height="360"
                       style={{ maxHeight: '280px', width: 'auto', objectFit: 'contain' }}
                     />
+                    )}
                   </div>
 
                   {/* Product Content Body */}
