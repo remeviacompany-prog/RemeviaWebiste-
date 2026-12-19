@@ -7,7 +7,7 @@ import ProgrammeBuilder, { hasCalculator } from './ProgrammeBuilder';
 import { FormulaFacts } from './PageHero';
 import { Icon, iconFor } from './icons';
 import { DatasheetButton, ViewDetailsButton } from './DatasheetRequest';
-import { docFor, fileUrl } from '../data/documents';
+import { docFor, downloadUrl, mainDocument } from '../data/documents';
 import { PRODUCTS_DATA } from '../data/products';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -103,9 +103,7 @@ export default function ProductDetailPage({ product: source }) {
             <p className="lede hero-in" style={{ '--d': '.24s' }}>{product.lede}</p>
             <div className="btn-row hero-in" style={{ '--d': '.3s' }}>
               <Link className="btn btn--marigold" href={`/contact?type=trial&product=${encodeURIComponent(product.name)}`}>{t("Request a free trial")}</Link>
-              <DatasheetButton className="btn btn--ghost-light" product={product.name}
-                doc={docFor(source.slug, 'brochure') ? 'Product brochure' : 'Datasheet'}
-                file={docFor(source.slug, 'brochure') ? fileUrl(docFor(source.slug, 'brochure').file) : undefined}>
+              <DatasheetButton className="btn btn--ghost-light" product={product.name} {...mainDocument(source.slug)}>
                 <Icon name="download" size={20} />{t("Datasheet & price")}</DatasheetButton>
             </div>
           </div>
@@ -355,7 +353,7 @@ export default function ProductDetailPage({ product: source }) {
                 if (kind === 'research' && !item) return null;
                 return (
                   <DatasheetButton key={kind} className="dl" product={product.name} doc={doc}
-                    file={item ? fileUrl(item.file) : undefined} gated={Boolean(item?.gated)}>
+                    file={item ? downloadUrl(source.slug, kind) : undefined} gated={Boolean(item?.gated)}>
                     <i><Icon name={icon} size={22} /></i>
                     <span>
                       <b>{t(item?.title || label)}</b>
