@@ -6,7 +6,7 @@ import DoseCalculator from './DoseCalculator';
 import ProgrammeBuilder, { hasCalculator } from './ProgrammeBuilder';
 import { FormulaFacts } from './PageHero';
 import { Icon, iconFor } from './icons';
-import { DatasheetButton, ViewDetailsButton } from './DatasheetRequest';
+import { DatasheetButton } from './DatasheetRequest';
 import { docFor, downloadUrl, mainDocument } from '../data/documents';
 import { PRODUCTS_DATA } from '../data/products';
 import { useLanguage } from '../context/LanguageContext';
@@ -394,7 +394,7 @@ export default function ProductDetailPage({ product: source }) {
               const rel = PRODUCTS_DATA[relKey];
               if (!rel) return null;
               return (
-                <ViewDetailsButton key={rel.slug} className={`rcard ${rel.cls}`} href={`/products/${rel.slug}`} product={rel.name}>
+                <Link key={rel.slug} className={`rcard ${rel.cls}`} href={`/products/${rel.slug}`}>
                   <span className="rcard__media">
                     <img src={rel.img} alt="" loading="lazy" width="400" height="400" />
                   </span>
@@ -404,7 +404,7 @@ export default function ProductDetailPage({ product: source }) {
                     <span className="rcard__text">{t(rel.tagline)}</span>
                     <span className="rcard__more">{t("View details")}<Icon name="arrow" size={18} strokeWidth={2.2} /></span>
                   </span>
-                </ViewDetailsButton>
+                </Link>
               );
             })}
           </div>
