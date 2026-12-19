@@ -10997,3 +10997,18 @@ body .split__arrow svg { animation: split-nudge 1.8s ease-in-out infinite; }
 @media (min-width: 1081px) and (max-width: 1240px) {
   .header__tools > .btn--sm { display: none; }
 }
+
+/* Download form: choose brochure, MSDS and/or COA */
+.enq__docs { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; }
+.enq__docs legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.enq__docs label {
+  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; margin: 0; cursor: pointer;
+  border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font-weight: 500; line-height: 1.35;
+}
+.enq__docs label:hover { border-color: #2E9E48; }
+.enq__docs label.is-on { border-color: #2E9E48; background: #EFF9F0; }
+.enq__docs label:has(input:focus-visible) { outline: 2px solid #2E9E48; outline-offset: 2px; }
+.enq__docs input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; flex: none; accent-color: #2E9E48; }
+.enq__docs label span { flex: 1; min-width: 0; }
+.enq__docs label small { flex: none; color: var(--slate); font-size: 13px; }
+.enq__docs.has-error label { border-color: #C0392B; }
