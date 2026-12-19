@@ -1,11 +1,14 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { saveRecord } from '../../lib/firebase';
 import { sendMail, mailConfigured } from '../../lib/mail';
 import { DOCUMENTS, fileUrl } from '../../data/documents';
 
 // Receives enquiries from the site's forms: saves each one in Firestore, emails it to the Remevia
-// team, and emails the requested document's link to the visitor when they gave an email address.
+// team, and emails the requested document (PDF attached, plus a link) to the visitor when they gave an email address.
 // Email settings are in app/lib/mail.js (Mailjet keys, sender, ENQUIRY_TO).
+
+// Time for the visitor's email, which is sent after the page has its answer.
+export const maxDuration = 60;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -40,7 +43,33 @@ function documentFor(products, docLabel) {
   const item = slug && kind && (DOCUMENTS[slug] || []).find((d) => d.kind === kind);
   if (!item) return null;
   const url = fileUrl(item.file);
-  return { title: `${product} ${KIND_TITLES[kind]}`, url: url.startsWith('http') ? url : `https://remevia.in${url}` };
+  return { title: `${product} ${KIND_TITLES[kind]}`, name: item.file.split('/').pop(), url: url.startsWith('http') ? url : `https://remevia.in${url}` };
+}
+
+// Emails the visitor their PDF. If the file cannot be fetched, the email still goes out with the link.
+async function emailDocument(doc, data) {
+  let attachments = [];
+  try {
+    const file = await fetch(doc.url, { cache: 'no-store' });
+    if (!file.ok) throw new Error(`HTTP ${file.status}`);
+    attachments = [{ name: doc.name, type: 'application/pdf', base64: Buffer.from(await file.arrayBuffer()).toString('base64') }];
+  } catch (err) {
+    console.error('[enquiry] could not attach the document', err?.message || err);
+  }
+  const attached = attachments.length > 0;
+  const intro = `Thank you for your interest in Remevia. ${attached ? 'Attached is your' : 'Here is your'}`;
+  try {
+    await sendMail({
+      to: data.email,
+      subject: `Your ${doc.title} from Remevia`,
+      text: `Hello ${data.name},\n\n${intro} ${doc.title}. You can also download it here:\n${doc.url}\n\nOur team will be in touch shortly. You can reply to this email with any questions.\n\nRemevia · care@remevia.in`,
+      html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#13325B"><p>Hello ${escape(data.name)},</p><p>${intro} <b>${escape(doc.title)}</b>. You can also download it here:</p><p><a href="${doc.url}" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#2E9E48;color:#fff;text-decoration:none;font-weight:600">Download ${escape(doc.title)}</a></p><p>Our team will be in touch shortly. You can reply to this email with any questions.</p><p style="color:#5B6886">Remevia · care@remevia.in</p></div>`,
+      replyTo: process.env.ENQUIRY_TO?.split(',')[0]?.trim() || 'care@remevia.in',
+      attachments,
+    });
+  } catch (err) {
+    console.error('[enquiry] visitor email failed', err?.message || err);
+  }
 }
 
 export async function POST(request) {
@@ -98,19 +127,8 @@ export async function POST(request) {
     }
 
     const doc = isDocRequest ? documentFor(data.products, data.doc) : null;
-    if (doc && data.email && EMAIL.test(data.email)) {
-      try {
-        await sendMail({
-          to: data.email,
-          subject: `Your ${doc.title} from Remevia`,
-          text: `Hello ${data.name},\n\nThank you for your interest in Remevia. Here is your ${doc.title}:\n${doc.url}\n\nOur team will be in touch shortly. You can reply to this email with any questions.\n\nRemevia · care@remevia.in`,
-          html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#13325B"><p>Hello ${escape(data.name)},</p><p>Thank you for your interest in Remevia. Here is your <b>${escape(doc.title)}</b>:</p><p><a href="${doc.url}" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#2E9E48;color:#fff;text-decoration:none;font-weight:600">Download ${escape(doc.title)}</a></p><p>Our team will be in touch shortly. You can reply to this email with any questions.</p><p style="color:#5B6886">Remevia · care@remevia.in</p></div>`,
-          replyTo: process.env.ENQUIRY_TO?.split(',')[0]?.trim() || 'care@remevia.in',
-        });
-      } catch (err) {
-        console.error('[enquiry] visitor email failed', err?.message || err);
-      }
-    }
+    // Sent after the response, so fetching the PDF does not hold up the visitor's download.
+    if (doc && data.email && EMAIL.test(data.email)) after(() => emailDocument(doc, data));
   }
 
   if (saved || emailed) return NextResponse.json({ ok: true, saved, emailed });
