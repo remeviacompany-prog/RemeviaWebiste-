@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { Icon } from './icons';
 import WhatsAppContinue from './WhatsAppContinue';
@@ -23,43 +22,12 @@ export function DatasheetButton({ product, doc = 'Datasheet', file, gated = fals
   );
 }
 
-// "View details" button that requests buyer details (Name, Company, WhatsApp) before viewing full product specifications
-export function ViewDetailsButton({ product, href, className = 'btn', style, children }) {
-  const handleClick = (e) => {
-    // If buyer details have already been captured in this browsing session, allow direct navigation
-    try {
-      if (sessionStorage.getItem('remevia_user_captured')) {
-        return; // default Link navigation proceeds
-      }
-    } catch {}
-
-    e.preventDefault();
-    window.dispatchEvent(
-      new CustomEvent(EVENT, {
-        detail: {
-          product,
-          doc: 'Product Details',
-          targetUrl: href,
-          isViewDetails: true,
-        },
-      })
-    );
-  };
-
-  return (
-    <Link href={href} className={className} style={style} onClick={handleClick} aria-haspopup="dialog">
-      {children}
-    </Link>
-  );
-}
-
-// Asks for contact details before a datasheet or product details access, and passes the request to the team.
+// Asks for contact details before a document download, and passes the request to the team.
 export default function DatasheetRequest() {
   const { t } = useLanguage();
-  const router = useRouter();
   const pathname = usePathname() || '/';
   const dialog = useRef(null);
-  const [request, setRequest] = useState({ product: '', doc: 'Datasheet', file: null, gated: false, targetUrl: null, isViewDetails: false });
+  const [request, setRequest] = useState({ product: '', doc: 'Datasheet', file: null, gated: false });
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
@@ -82,8 +50,6 @@ export default function DatasheetRequest() {
         doc: e.detail?.doc || 'Datasheet',
         file: e.detail?.file || null,
         gated: Boolean(e.detail?.gated),
-        targetUrl: e.detail?.targetUrl || null,
-        isViewDetails: Boolean(e.detail?.isViewDetails),
       });
       setStatus((s) => (s === 'sent' ? 'idle' : s));
       setErrors({});
@@ -127,7 +93,7 @@ export default function DatasheetRequest() {
           deliver: request.gated ? form.deliver : 'download',
           doc: request.doc,
           kind: 'document',
-          type: request.isViewDetails ? 'Product details request' : `${request.doc} request`,
+          type: `${request.doc} request`,
           products: request.product ? [request.product] : [],
           page: pathname,
         }),
@@ -137,23 +103,17 @@ export default function DatasheetRequest() {
         // Save user details so they don't have to fill them again in this session
         try {
           localStorage.setItem('remevia_user', JSON.stringify(form));
-          sessionStorage.setItem('remevia_user_captured', 'true');
         } catch {}
 
-        if (request.targetUrl) {
-          dialog.current?.close();
-          router.push(request.targetUrl);
-        } else {
-          setStatus('sent');
-          // Save the file straight away. It is a same-site link, so no new tab and no pop-up blocker.
-          if (request.file) {
-            const a = document.createElement('a');
-            a.href = request.file;
-            a.download = '';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-          }
+        setStatus('sent');
+        // Save the file straight away. It is a same-site link, so no new tab and no pop-up blocker.
+        if (request.file) {
+          const a = document.createElement('a');
+          a.href = request.file;
+          a.download = '';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
         }
       } else {
         setStatus('failed');
@@ -213,12 +173,10 @@ export default function DatasheetRequest() {
           <div className="enq__head">
             <span className="sheet__badge"><Icon name="file" size={18} />{title}</span>
             <h2 id="sheet-title">
-              {request.isViewDetails ? t("View product details") : request.gated ? t("Get the research report") : t("Get the document")}
+              {request.gated ? t("Get the research report") : t("Get the document")}
             </h2>
             <p>
-              {request.isViewDetails
-                ? t("Please enter your details to view full formulation specifications and dosing protocols.")
-                : request.gated
+              {request.gated
                   ? t("Tell us who you are and where to send it. The report downloads as soon as you submit.")
                   : request.file
                     ? t("Share your details and the document downloads straight away. We also email you a copy.")
@@ -250,8 +208,8 @@ export default function DatasheetRequest() {
 
           <button className="btn btn--grad full" type="submit" disabled={status === 'sending'}>
             {status === 'sending'
-              ? (request.isViewDetails ? t("Opening…") : t("Sending…"))
-              : (request.isViewDetails ? t("Continue to product details →") : request.file ? t("Download") : t("Send me the datasheet"))}
+              ? t("Sending…")
+              : (request.file ? t("Download") : t("Send me the datasheet"))}
           </button>
         </form>
       )}
