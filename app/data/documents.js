@@ -20,7 +20,7 @@ export const DOCUMENTS = {
     { kind: 'research', file: 'docs/tltreat/TLTREAT-Research-Report.pdf', title: 'TL TREAT research report', gated: true },
   ],
   'curtect-crd': [
-    // Brochure: not supplied yet, so the datasheet buttons give the MSDS.
+    // Brochure: not supplied yet, so it shows as "On request".
     { kind: 'msds', file: 'docs/curtect-crd/CURTECT-CRD-MSDS.pdf' },
     { kind: 'coa', file: 'docs/curtect-crd/CURTECT-CRD-COA.pdf' },
   ],
@@ -50,9 +50,11 @@ export const docFor = (slug, kind) => (DOCUMENTS[slug] || []).find((d) => d.kind
 // Same-site link that saves the PDF to the visitor's device (see app/api/document/route.js).
 export const downloadUrl = (slug, kind) => `/api/document?product=${encodeURIComponent(slug)}&kind=${encodeURIComponent(kind)}`;
 
-// What a product's main "Datasheet" button gives: its brochure, or the MSDS while there is no brochure.
-export function mainDocument(slug) {
-  if (docFor(slug, 'brochure')) return { doc: 'Product brochure', file: downloadUrl(slug, 'brochure') };
-  if (docFor(slug, 'msds')) return { doc: 'MSDS', file: downloadUrl(slug, 'msds') };
-  return { doc: 'Datasheet' };
-}
+// The documents a visitor can choose from in the download form. `file` is missing when Remevia has not
+// supplied that document yet: it shows as "On request" and the team sends it.
+// `doc` is the name sent with the enquiry; app/api/enquiry/route.js matches on it.
+export const documentChoices = (slug) => [
+  { kind: 'brochure', doc: 'Product brochure', label: 'Product brochure' },
+  { kind: 'msds', doc: 'MSDS', label: 'MSDS (Material Safety Data Sheet)' },
+  { kind: 'coa', doc: 'COA', label: 'COA (Certificate of Analysis)' },
+].map((choice) => ({ ...choice, file: docFor(slug, choice.kind) ? downloadUrl(slug, choice.kind) : null }));
