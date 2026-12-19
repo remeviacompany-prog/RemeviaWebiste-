@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import PageHero from '../components/PageHero';
 import CardVideo from '../components/CardVideo';
-import { DatasheetButton, ViewDetailsButton } from '../components/DatasheetRequest';
+import { DatasheetButton } from '../components/DatasheetRequest';
 import { mainDocument } from '../data/documents';
 import { rich, useLanguage } from '../context/LanguageContext';
 
@@ -318,10 +318,9 @@ export default function ProductsPage() {
 
                     {/* Action Buttons */}
                     <div className="btn-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginTop: '8px' }}>
-                      <ViewDetailsButton 
+                      <Link
                         className="btn" 
                         href={p.href}
-                        product={p.name}
                         style={{
                           background: 'var(--leaf-d)',
                           color: '#FFFFFF',
@@ -333,7 +332,7 @@ export default function ProductsPage() {
                           border: 'none',
                           cursor: 'pointer'
                         }}
-                      >{t("View details")}</ViewDetailsButton>
+                      >{t("View details")}</Link>
 
                       <DatasheetButton
                         className="btn"
