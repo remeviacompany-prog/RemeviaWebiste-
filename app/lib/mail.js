@@ -13,8 +13,9 @@ export const mailConfigured = Boolean(
   (process.env.MAILJET_API_KEY && process.env.MAILJET_SECRET_KEY) || process.env.RESEND_API_KEY,
 );
 
-// message: { to: string | string[], subject, text, html, replyTo? }. Returns true when sent.
-export async function sendMail({ to, subject, text, html, replyTo }) {
+// message: { to: string | string[], subject, text, html, replyTo?, attachments? }. Returns true when sent.
+// attachments: [{ name, type, base64 }]
+export async function sendMail({ to, subject, text, html, replyTo, attachments = [] }) {
   const recipients = (Array.isArray(to) ? to : [to]).filter(Boolean);
   if (!recipients.length) return false;
 
@@ -31,6 +32,7 @@ export async function sendMail({ to, subject, text, html, replyTo }) {
           Subject: subject,
           TextPart: text,
           HTMLPart: html,
+          ...(attachments.length ? { Attachments: attachments.map((a) => ({ ContentType: a.type, Filename: a.name, Base64Content: a.base64 })) } : {}),
         }],
       }),
     });
@@ -49,6 +51,7 @@ export async function sendMail({ to, subject, text, html, replyTo }) {
         subject,
         text,
         html,
+        ...(attachments.length ? { attachments: attachments.map((a) => ({ filename: a.name, content: a.base64 })) } : {}),
       }),
     });
     if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);

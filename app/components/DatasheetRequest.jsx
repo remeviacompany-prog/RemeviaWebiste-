@@ -105,15 +105,13 @@ export default function DatasheetRequest() {
     e.preventDefault();
     const er = {};
     const viaEmail = request.gated && form.deliver === 'email';
+    // A copy of every direct download is also emailed, so the address is needed.
+    const needsEmail = viaEmail || (!request.gated && request.file);
     if (!form.name.trim()) er.name = 'Enter your name.';
     if (!form.company.trim()) er.company = request.gated ? 'Enter your organisation name.' : 'Enter your company name.';
     if (request.gated && !form.country.trim()) er.country = 'Enter your country.';
-    if (viaEmail) {
-      if (!EMAIL.test(form.email.trim())) er.email = 'Enter a valid email address.';
-    } else {
-      if (form.phone.replace(/\D/g, '').length < 7) er.phone = 'Enter your WhatsApp number with country code.';
-      if (form.email.trim() && !EMAIL.test(form.email.trim())) er.email = 'Enter a valid email address.';
-    }
+    if (!viaEmail && form.phone.replace(/\D/g, '').length < 7) er.phone = 'Enter your WhatsApp number with country code.';
+    if ((needsEmail || form.email.trim()) && !EMAIL.test(form.email.trim())) er.email = 'Enter a valid email address.';
     setErrors(er);
     if (Object.keys(er).length) return;
 
@@ -147,12 +145,10 @@ export default function DatasheetRequest() {
           router.push(request.targetUrl);
         } else {
           setStatus('sent');
-          // Start the download straight away when the file is on the website.
+          // Save the file straight away. It is a same-site link, so no new tab and no pop-up blocker.
           if (request.file) {
             const a = document.createElement('a');
             a.href = request.file;
-            a.target = '_blank';
-            a.rel = 'noopener';
             a.download = '';
             document.body.appendChild(a);
             a.click();
@@ -196,12 +192,9 @@ export default function DatasheetRequest() {
           {request.file ? (
             <>
               <h2 id="sheet-title">{t("Thank you. Your download has started.")}</h2>
-              <p>{request.gated
-                ? (form.deliver === 'email'
-                  ? t("Our team will also email a copy to {to}.", { to: form.email.trim() })
-                  : t("Our team will also send a copy to your WhatsApp."))
-                : t("If it did not open, use the button below.")}</p>
-              <a className="btn btn--grad" href={request.file} target="_blank" rel="noopener" download>
+              {form.email.trim() && <p>{t("A copy is also on its way to {to}.", { to: form.email.trim() })}</p>}
+              {request.gated && form.deliver !== 'email' && <p>{t("Our team will also send a copy to your WhatsApp.")}</p>}
+              <a className="btn btn--grad" href={request.file} download>
                 <Icon name="download" size={18} /> {t("Download {doc}", { doc: t(request.doc) })}
               </a>
               <WhatsAppContinue name={form.name} company={form.company} about={[request.product, request.doc].filter(Boolean).join(' · ')} />
@@ -228,7 +221,7 @@ export default function DatasheetRequest() {
                 : request.gated
                   ? t("Tell us who you are and where to send it. The report downloads as soon as you submit.")
                   : request.file
-                    ? t("Share your details and the document downloads straight away.")
+                    ? t("Share your details and the document downloads straight away. We also email you a copy.")
                     : t("Share your details and we will send the document to your WhatsApp.")}
             </p>
           </div>
@@ -246,7 +239,7 @@ export default function DatasheetRequest() {
           )}
           {(!request.gated || form.deliver !== 'email')
             && field('phone', 'WhatsApp number *', { type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '+91 98765 43210', required: true })}
-          {field('email', request.gated && form.deliver === 'email' ? 'Email *' : 'Email (optional)', { type: 'email', autoComplete: 'email' })}
+          {field('email', (request.gated ? form.deliver === 'email' : request.file) ? 'Email *' : 'Email (optional)', { type: 'email', autoComplete: 'email' })}
 
           {/* Honeypot: hidden from people, filled in by bots */}
           <input className="enq__trap" name="website" tabIndex="-1" autoComplete="off" value={form.website} onChange={set('website')} aria-hidden="true" />

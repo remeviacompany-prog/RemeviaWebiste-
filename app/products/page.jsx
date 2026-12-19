@@ -5,6 +5,7 @@ import Link from 'next/link';
 import PageHero from '../components/PageHero';
 import CardVideo from '../components/CardVideo';
 import { DatasheetButton, ViewDetailsButton } from '../components/DatasheetRequest';
+import { mainDocument } from '../data/documents';
 import { rich, useLanguage } from '../context/LanguageContext';
 
 const PRODUCTS = [
@@ -337,6 +338,7 @@ export default function ProductsPage() {
                       <DatasheetButton
                         className="btn"
                         product={p.name}
+                        {...mainDocument(p.id)}
                         style={{
                           background: '#FFFFFF',
                           color: 'var(--ink)',
