@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
+import { documentChoices } from '../data/documents';
 import { Icon } from './icons';
 import WhatsAppContinue from './WhatsAppContinue';
 
@@ -11,10 +12,11 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMPTY = { name: '', company: '', phone: '', email: '', web: '', country: '', deliver: 'whatsapp', website: '' };
 
 // Any button on the site opens the one shared dialog by firing this event.
-// `file` is the document's URL: once the visitor's details are saved, it downloads straight away.
-// `gated` asks for the fuller form (organisation, website, country, email or WhatsApp) used for research reports.
-export function DatasheetButton({ product, doc = 'Datasheet', file, gated = false, className = 'btn', style, children }) {
-  const open = () => window.dispatchEvent(new CustomEvent(EVENT, { detail: { product, doc, file, gated } }));
+// The visitor chooses brochure, MSDS and/or COA of the product (`slug`); `kind` ticks one of them in advance.
+// Once their details are saved, the chosen files download straight away.
+// `gated` is for a single research report (`doc`, `file`): it asks for the fuller form (organisation, website, country, email or WhatsApp) used for research reports.
+export function DatasheetButton({ product, slug, kind, doc, file, gated = false, className = 'btn', style, children }) {
+  const open = () => window.dispatchEvent(new CustomEvent(EVENT, { detail: { product, slug, kind, doc, file, gated } }));
   return (
     <button type="button" className={className} style={style} onClick={open} aria-haspopup="dialog">
       {children}
@@ -27,7 +29,8 @@ export default function DatasheetRequest() {
   const { t } = useLanguage();
   const pathname = usePathname() || '/';
   const dialog = useRef(null);
-  const [request, setRequest] = useState({ product: '', doc: 'Datasheet', file: null, gated: false });
+  const [request, setRequest] = useState({ product: '', slug: '', doc: '', file: null, gated: false });
+  const [picked, setPicked] = useState([]); // kinds ticked: brochure, msds, coa
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
@@ -47,11 +50,13 @@ export default function DatasheetRequest() {
     const onOpen = (e) => {
       setRequest({
         product: e.detail?.product || '',
-        doc: e.detail?.doc || 'Datasheet',
+        slug: e.detail?.slug || '',
+        doc: e.detail?.doc || '',
         file: e.detail?.file || null,
         gated: Boolean(e.detail?.gated),
       });
       setStatus((s) => (s === 'sent' ? 'idle' : s));
+      setPicked(e.detail?.kind && !e.detail?.gated ? [e.detail.kind] : []);
       setErrors({});
       dialog.current?.showModal();
     };
@@ -67,12 +72,26 @@ export default function DatasheetRequest() {
     setErrors((er) => ({ ...er, [key]: undefined }));
   };
 
+  const choices = request.gated ? [] : documentChoices(request.slug);
+  const wanted = request.gated
+    ? [{ kind: 'research', doc: request.doc, label: request.doc, file: request.file }]
+    : choices.filter((c) => picked.includes(c.kind));
+  const ready = wanted.filter((d) => d.file);
+  const onRequest = wanted.filter((d) => !d.file);
+  const docNames = wanted.map((d) => d.doc).join(', ');
+
+  const toggle = (kind) => () => {
+    setPicked((p) => (p.includes(kind) ? p.filter((k) => k !== kind) : [...p, kind]));
+    setErrors((er) => ({ ...er, docs: undefined }));
+  };
+
   const submit = async (e) => {
     e.preventDefault();
     const er = {};
     const viaEmail = request.gated && form.deliver === 'email';
-    // A copy of every direct download is also emailed, so the address is needed.
-    const needsEmail = viaEmail || (!request.gated && request.file);
+    // A copy of the chosen documents is also emailed, so the address is needed.
+    const needsEmail = viaEmail || !request.gated;
+    if (!wanted.length) er.docs = 'Select at least one document.';
     if (!form.name.trim()) er.name = 'Enter your name.';
     if (!form.company.trim()) er.company = request.gated ? 'Enter your organisation name.' : 'Enter your company name.';
     if (request.gated && !form.country.trim()) er.country = 'Enter your country.';
@@ -91,9 +110,9 @@ export default function DatasheetRequest() {
           // The API needs a phone number; for email delivery the email stands in for it.
           phone: form.phone.trim() || (viaEmail ? `email: ${form.email.trim()}` : ''),
           deliver: request.gated ? form.deliver : 'download',
-          doc: request.doc,
+          doc: docNames,
           kind: 'document',
-          type: `${request.doc} request`,
+          type: 'Document request',
           products: request.product ? [request.product] : [],
           page: pathname,
         }),
@@ -106,15 +125,16 @@ export default function DatasheetRequest() {
         } catch {}
 
         setStatus('sent');
-        // Save the file straight away. It is a same-site link, so no new tab and no pop-up blocker.
-        if (request.file) {
+        // Save the files straight away. They are same-site links, so no new tab and no pop-up blocker.
+        // A short gap between them, because browsers drop downloads that start at the same moment.
+        ready.forEach((d, i) => setTimeout(() => {
           const a = document.createElement('a');
-          a.href = request.file;
+          a.href = d.file;
           a.download = '';
           document.body.appendChild(a);
           a.click();
           a.remove();
-        }
+        }, i * 1200));
       } else {
         setStatus('failed');
       }
@@ -131,7 +151,8 @@ export default function DatasheetRequest() {
     </label>
   );
 
-  const title = request.product ? `${request.product} · ${t(request.doc)}` : t(request.doc);
+  const title = [request.product, request.gated && t(request.doc)].filter(Boolean).join(' · ');
+  const about = [request.product, docNames].filter(Boolean).join(' · ');
 
   return (
     <dialog
@@ -149,21 +170,24 @@ export default function DatasheetRequest() {
           <span className="popup__tick" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
           </span>
-          {request.file ? (
+          {ready.length > 0 ? (
             <>
               <h2 id="sheet-title">{t("Thank you. Your download has started.")}</h2>
               {form.email.trim() && <p>{t("A copy is also on its way to {to}.", { to: form.email.trim() })}</p>}
               {request.gated && form.deliver !== 'email' && <p>{t("Our team will also send a copy to your WhatsApp.")}</p>}
-              <a className="btn btn--grad" href={request.file} download>
-                <Icon name="download" size={18} /> {t("Download {doc}", { doc: t(request.doc) })}
-              </a>
-              <WhatsAppContinue name={form.name} company={form.company} about={[request.product, request.doc].filter(Boolean).join(' · ')} />
+              {onRequest.length > 0 && <p>{t("Our team will send you: {docs}.", { docs: onRequest.map((d) => t(d.doc)).join(', ') })}</p>}
+              {ready.map((d) => (
+                <a key={d.kind} className="btn btn--grad" href={d.file} download>
+                  <Icon name="download" size={18} /> {t("Download {doc}", { doc: t(d.doc) })}
+                </a>
+              ))}
+              <WhatsAppContinue name={form.name} company={form.company} about={about} />
               <button type="button" className="btn btn--ghost" onClick={close}>{t("Continue to the website")}</button>
             </>
           ) : (
             <>
               <h2 id="sheet-title">{t("Thank you. We will send the document to your WhatsApp shortly.")}</h2>
-              <WhatsAppContinue name={form.name} company={form.company} about={[request.product, request.doc].filter(Boolean).join(' · ')} />
+              <WhatsAppContinue name={form.name} company={form.company} about={about} />
               <button type="button" className="btn btn--ghost" onClick={close}>{t("Continue to the website")}</button>
             </>
           )}
@@ -173,16 +197,28 @@ export default function DatasheetRequest() {
           <div className="enq__head">
             <span className="sheet__badge"><Icon name="file" size={18} />{title}</span>
             <h2 id="sheet-title">
-              {request.gated ? t("Get the research report") : t("Get the document")}
+              {request.gated ? t("Get the research report") : t("Download documents")}
             </h2>
             <p>
               {request.gated
                   ? t("Tell us who you are and where to send it. The report downloads as soon as you submit.")
-                  : request.file
-                    ? t("Share your details and the document downloads straight away. We also email you a copy.")
-                    : t("Share your details and we will send the document to your WhatsApp.")}
+                  : t("Choose your documents and share your details. They download straight away and we also email you a copy.")}
             </p>
           </div>
+
+          {!request.gated && (
+            <fieldset className={`field enq__docs full ${errors.docs ? 'has-error' : ''}`}>
+              <legend>{t("What would you like to download? *")}</legend>
+              {choices.map((c) => (
+                <label key={c.kind} className={picked.includes(c.kind) ? 'is-on' : ''}>
+                  <input type="checkbox" name="docs" value={c.kind} checked={picked.includes(c.kind)} onChange={toggle(c.kind)} />
+                  <span>{t(c.label)}</span>
+                  {!c.file && <small>{t("On request")}</small>}
+                </label>
+              ))}
+              {errors.docs && <span className="err" role="alert">{t(errors.docs)}</span>}
+            </fieldset>
+          )}
 
           {field('name', 'Full name *', { autoComplete: 'name', required: true })}
           {field('company', request.gated ? 'Organisation name *' : 'Company name *', { autoComplete: 'organization', required: true })}
@@ -197,7 +233,7 @@ export default function DatasheetRequest() {
           )}
           {(!request.gated || form.deliver !== 'email')
             && field('phone', 'WhatsApp number *', { type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '+91 98765 43210', required: true })}
-          {field('email', (request.gated ? form.deliver === 'email' : request.file) ? 'Email *' : 'Email (optional)', { type: 'email', autoComplete: 'email' })}
+          {field('email', (!request.gated || form.deliver === 'email') ? 'Email *' : 'Email (optional)', { type: 'email', autoComplete: 'email' })}
 
           {/* Honeypot: hidden from people, filled in by bots */}
           <input className="enq__trap" name="website" tabIndex="-1" autoComplete="off" value={form.website} onChange={set('website')} aria-hidden="true" />
@@ -209,7 +245,7 @@ export default function DatasheetRequest() {
           <button className="btn btn--grad full" type="submit" disabled={status === 'sending'}>
             {status === 'sending'
               ? t("Sending…")
-              : (request.file ? t("Download") : t("Send me the datasheet"))}
+              : t("Download")}
           </button>
         </form>
       )}

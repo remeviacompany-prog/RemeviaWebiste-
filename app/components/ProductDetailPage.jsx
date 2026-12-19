@@ -7,7 +7,7 @@ import ProgrammeBuilder, { hasCalculator } from './ProgrammeBuilder';
 import { FormulaFacts } from './PageHero';
 import { Icon, iconFor } from './icons';
 import { DatasheetButton } from './DatasheetRequest';
-import { docFor, downloadUrl, mainDocument } from '../data/documents';
+import { docFor, downloadUrl } from '../data/documents';
 import { PRODUCTS_DATA } from '../data/products';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -103,7 +103,7 @@ export default function ProductDetailPage({ product: source }) {
             <p className="lede hero-in" style={{ '--d': '.24s' }}>{product.lede}</p>
             <div className="btn-row hero-in" style={{ '--d': '.3s' }}>
               <Link className="btn btn--marigold" href={`/contact?type=trial&product=${encodeURIComponent(product.name)}`}>{t("Request a free trial")}</Link>
-              <DatasheetButton className="btn btn--ghost-light" product={product.name} {...mainDocument(source.slug)}>
+              <DatasheetButton className="btn btn--ghost-light" product={product.name} slug={source.slug}>
                 <Icon name="download" size={20} />{t("Datasheet & price")}</DatasheetButton>
             </div>
           </div>
@@ -352,7 +352,7 @@ export default function ProductDetailPage({ product: source }) {
                 const item = docFor(source.slug, kind);
                 if (kind === 'research' && !item) return null;
                 return (
-                  <DatasheetButton key={kind} className="dl" product={product.name} doc={doc}
+                  <DatasheetButton key={kind} className="dl" product={product.name} slug={source.slug} kind={kind} doc={doc}
                     file={item ? downloadUrl(source.slug, kind) : undefined} gated={Boolean(item?.gated)}>
                     <i><Icon name={icon} size={22} /></i>
                     <span>
