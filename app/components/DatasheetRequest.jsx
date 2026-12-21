@@ -9,7 +9,7 @@ import WhatsAppContinue from './WhatsAppContinue';
 
 const EVENT = 'remevia:datasheet';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const EMPTY = { name: '', company: '', phone: '', email: '', web: '', country: '', deliver: 'whatsapp', website: '' };
+const EMPTY = { name: '', company: '', phone: '', email: '', web: '', country: '', deliver: 'whatsapp', remevia_hp: '' };
 
 // Any button on the site opens the one shared dialog by firing this event.
 // The visitor chooses brochure, MSDS and/or COA of the product (`slug`); `kind` ticks one of them in advance.
@@ -42,7 +42,9 @@ export default function DatasheetRequest() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === 'object') {
-          setForm((prev) => ({ ...prev, ...parsed }));
+          // Only the visitor's own details; never the hidden spam-trap field (older saves had one called "website").
+          const keep = Object.fromEntries(Object.entries(parsed).filter(([k, v]) => k in EMPTY && k !== 'remevia_hp' && typeof v === 'string'));
+          setForm((prev) => ({ ...prev, ...keep }));
         }
       }
     } catch {}
@@ -121,7 +123,7 @@ export default function DatasheetRequest() {
       if (res.ok) {
         // Save user details so they don't have to fill them again in this session
         try {
-          localStorage.setItem('remevia_user', JSON.stringify(form));
+          localStorage.setItem('remevia_user', JSON.stringify({ ...form, remevia_hp: undefined }));
         } catch {}
 
         setStatus('sent');
@@ -236,7 +238,7 @@ export default function DatasheetRequest() {
           {field('email', (!request.gated || form.deliver === 'email') ? 'Email *' : 'Email (optional)', { type: 'email', autoComplete: 'email' })}
 
           {/* Honeypot: hidden from people, filled in by bots */}
-          <input className="enq__trap" name="website" tabIndex="-1" autoComplete="off" value={form.website} onChange={set('website')} aria-hidden="true" />
+          <input className="enq__trap" name="remevia_hp" tabIndex="-1" autoComplete="new-password" value={form.remevia_hp} onChange={set('remevia_hp')} aria-hidden="true" />
 
           {status === 'failed' && (
             <p className="enq__fail full" role="alert">{t("Something went wrong. Please try again or email care@remevia.in.")}</p>

@@ -93,8 +93,12 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: 'Invalid request.' }, { status: 400 });
   }
 
-  // Hidden field that people never fill in; bots usually do.
-  if (body.website) return NextResponse.json({ ok: true });
+  // Hidden field that people never fill in; bots usually do. It used to be called "website", which
+  // Chrome autofill filled in for real visitors, so their requests were dropped; that name is now ignored.
+  if (body.remevia_hp) {
+    console.warn('[enquiry] spam trap filled, request ignored:', String(body.email || '').slice(0, 80));
+    return NextResponse.json({ ok: true });
+  }
 
   const data = Object.fromEntries(FIELDS.map(([key]) => {
     const value = Array.isArray(body[key]) ? body[key].join(', ') : body[key];
