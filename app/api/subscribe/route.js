@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server';
 import { saveRecord } from '../../lib/firebase';
+import { blocked } from '../../lib/guard';
 
 // Newsletter sign-ups from the "Remevia field brief" popup, saved in Firestore → subscribers.
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request) {
+  const stop = blocked(request, 'subscribe');
+  if (stop) return NextResponse.json({ ok: false, error: stop.error }, { status: stop.status });
+
   let body;
   try {
     body = await request.json();
