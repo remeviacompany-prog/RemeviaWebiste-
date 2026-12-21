@@ -9,7 +9,7 @@ import WhatsAppContinue from './WhatsAppContinue';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PRODUCTS = ['TL TREAT', 'CURTECT-CRD', 'EKSIT-CRD', 'TL EGG', 'TL REPEAL', 'TL HEALER'];
-const EMPTY = { name: '', company: '', email: '', phone: '', country: '', business: '', flock: '', message: '', website: '', consent: false };
+const EMPTY = { name: '', company: '', email: '', phone: '', country: '', business: '', flock: '', message: '', remevia_hp: '', consent: false };
 
 // The product a visitor is looking at, so the form starts with it ticked.
 const productFromPath = (path) => {
@@ -161,7 +161,7 @@ export default function CtaSection() {
             </label>
 
             {/* Honeypot: hidden from people, filled in by bots */}
-            <input className="enq__trap" name="website" tabIndex="-1" autoComplete="off" value={form.website} onChange={set('website')} aria-hidden="true" />
+            <input className="enq__trap" name="remevia_hp" tabIndex="-1" autoComplete="new-password" value={form.remevia_hp} onChange={set('remevia_hp')} aria-hidden="true" />
 
             <label className={`consent full ${errors.consent ? 'has-error' : ''}`}>
               <input type="checkbox" checked={form.consent} onChange={set('consent')} />
