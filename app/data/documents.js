@@ -14,13 +14,13 @@ export const fileUrl = (path) => (FILES_BASE.includes('firebasestorage.googleapi
 // kind: brochure | msds | coa | research. Research reports need the fuller form (gated: true).
 export const DOCUMENTS = {
   tltreat: [
-    { kind: 'brochure', file: 'docs/tltreat/TLTREAT-Brochure.pdf' },
+    { kind: 'brochure', file: 'docs/tltreat/TLTREAT-Brochure-2026-12.pdf' },
     { kind: 'msds', file: 'docs/tltreat/TLTREAT-MSDS-2026-12.pdf' },
     { kind: 'coa', file: 'docs/tltreat/TLTREAT-COA-2026-12.pdf' },
     { kind: 'research', file: 'docs/tltreat/TLTREAT-Research-Report.pdf', title: 'TL TREAT research report', gated: true },
   ],
   'curtect-crd': [
-    // Brochure: not supplied yet, so it shows as "On request".
+    { kind: 'brochure', file: 'docs/curtect-crd/CURTECT-CRD-Brochure-2026-12.pdf' },
     { kind: 'msds', file: 'docs/curtect-crd/CURTECT-CRD-MSDS-2026-12.pdf' },
     { kind: 'coa', file: 'docs/curtect-crd/CURTECT-CRD-COA-2026-12.pdf' },
   ],
@@ -28,7 +28,7 @@ export const DOCUMENTS = {
     { kind: 'brochure', file: 'docs/eksit-crd/EKSIT-CRD-Brochure.pdf' },
   ],
   tlegg: [
-    { kind: 'brochure', file: 'docs/tlegg/TLEGG-Brochure.pdf' },
+    { kind: 'brochure', file: 'docs/tlegg/TLEGG-Brochure-2026-12.pdf' },
     { kind: 'msds', file: 'docs/tlegg/TLEGG-MSDS-2026-12.pdf' },
     { kind: 'coa', file: 'docs/tlegg/TLEGG-COA-2026-12.pdf' },
     { kind: 'research', file: 'docs/tlegg/TLEGG-Egg-Yolk-Colour-Trial-Report.pdf', title: 'TL EGG egg yolk colour trial report', gated: true },
@@ -39,7 +39,7 @@ export const DOCUMENTS = {
     { kind: 'coa', file: 'docs/tl-healer/TL-HEALER-COA-2026-12.pdf' },
   ],
   tlrepeal: [
-    { kind: 'brochure', file: 'docs/tlrepeal/TLREPEAL-Brochure.pdf' },
+    { kind: 'brochure', file: 'docs/tlrepeal/TLREPEAL-Brochure-2026-12.pdf' },
     { kind: 'msds', file: 'docs/tlrepeal/TLREPEAL-MSDS-2026-12.pdf' },
     { kind: 'coa', file: 'docs/tlrepeal/TLREPEAL-COA-2026-12.pdf' },
   ],
