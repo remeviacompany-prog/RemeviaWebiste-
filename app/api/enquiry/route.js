@@ -1,6 +1,7 @@
 import { after, NextResponse } from 'next/server';
 import { saveRecord } from '../../lib/firebase';
 import { sendMail, mailConfigured } from '../../lib/mail';
+import { blocked } from '../../lib/guard';
 import { DOCUMENTS, fileUrl } from '../../data/documents';
 
 // Receives enquiries from the site's forms: saves each one in Firestore, emails it to the Remevia
@@ -86,6 +87,9 @@ async function emailDocuments(docs, data) {
 }
 
 export async function POST(request) {
+  const stop = blocked(request, 'enquiry');
+  if (stop) return NextResponse.json({ ok: false, error: stop.error }, { status: stop.status });
+
   let body;
   try {
     body = await request.json();
@@ -104,6 +108,11 @@ export async function POST(request) {
     const value = Array.isArray(body[key]) ? body[key].join(', ') : body[key];
     return [key, String(value ?? '').trim().slice(0, 4000)];
   }));
+
+  // Names go into email subjects and greetings, and Firestore accepts at most these lengths.
+  data.name = data.name.replace(/\s+/g, ' ').slice(0, 200);
+  data.company = data.company.replace(/\s+/g, ' ').slice(0, 200);
+  data.phone = data.phone.slice(0, 60);
 
   // Datasheet requests ask only for name, company and WhatsApp; email is optional there.
   const isDocRequest = body.kind === 'document';

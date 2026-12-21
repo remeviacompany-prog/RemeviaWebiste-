@@ -12,6 +12,9 @@ import { LANGUAGES, LANG_KEY } from './i18n/languages';
 const restoreLanguage = `try{var l=localStorage.getItem(${JSON.stringify(LANG_KEY)}),a=${JSON.stringify(LANGUAGES.filter((x) => x.code !== 'en').map((x) => x.code))};if(a.indexOf(l)>-1){var d=document.documentElement;d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.setAttribute('data-i18n-pending','');setTimeout(function(){d.removeAttribute('data-i18n-pending')},3000)}}catch(e){}`;
 
 export const metadata = {
+  metadataBase: new URL('https://remevia.in'),
+  // Each page names its own remevia.in address as the main one, for search engines.
+  alternates: { canonical: './' },
   title: 'Remevia — Botanical alternatives to antibiotics for poultry & livestock',
   description: 'Plant-based feed and water additives that improve gut health, breathing, egg quality and skin for poultry and livestock, with no antibiotic residues. Made in Kerala, India.',
   icons: {
