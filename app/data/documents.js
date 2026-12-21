@@ -26,6 +26,8 @@ export const DOCUMENTS = {
   ],
   'eksit-crd': [
     { kind: 'brochure', file: 'docs/eksit-crd/EKSIT-CRD-Brochure.pdf' },
+    { kind: 'msds', file: 'docs/eksit-crd/EKSIT-CRD-MSDS-2026-12.pdf' },
+    { kind: 'coa', file: 'docs/eksit-crd/EKSIT-CRD-COA-2026-12.pdf' },
   ],
   tlegg: [
     { kind: 'brochure', file: 'docs/tlegg/TLEGG-Brochure-2026-12.pdf' },

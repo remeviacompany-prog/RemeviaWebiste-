@@ -69,6 +69,8 @@ const PRODUCTS = [
     kicker: 'CHRONIC RESPIRATORY DISEASE · ANTI-MYCOPLASMA',
     desc: 'Breakthrough synergy of Cinnamon, Curcuminoids, Eucalyptus, Mint, Oregano and Vasaka. Curative properties against resistant Mycoplasma Gallisepticum with superior zone of inhibition.',
     img: '/assets/img/eksit-crd-hen.webp',
+    video: 'eksit-crd-card',
+    focus: '50%',
     href: '/products/eksit-crd',
     ticksCol1: [
       'Proven curative action against Mycoplasma Gallisepticum',
