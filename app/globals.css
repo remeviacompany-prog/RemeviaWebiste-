@@ -4779,6 +4779,37 @@ h2 {
   font-size: 11px;
 }
 
+/* The unit (Week or Day) is written once, so the numbers never run into each other. */
+.gantt__axis em {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: calc(var(--name) * -1);
+  font-style: normal;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .gantt__axis {
+    height: 32px;
+  }
+
+  .gantt__axis em {
+    top: 0;
+    bottom: auto;
+    inset-inline-start: 0;
+    line-height: 1.2;
+  }
+
+  .gantt__axis span {
+    line-height: 1.2;
+  }
+
+  /* On phones the 100-week line shows every 20 weeks. */
+  .gantt__axis:has(span:nth-of-type(6)) span:nth-last-of-type(2n) {
+    display: none;
+  }
+}
+
 .gantt__track {
   height: 20px;
   border-radius: 5px;
@@ -10549,7 +10580,7 @@ main .section, .section { padding-block: clamp(36px, 4vw, 56px); }
 .builder__sheet th, .builder__sheet td { padding: 7px 10px; text-align: start; border-top: 1px solid rgba(15, 27, 61, .08); vertical-align: top; }
 .builder__sheet thead th { border-top: 0; font-size: 12px; font-weight: 700; letter-spacing: .03em; color: var(--ci); background: color-mix(in srgb, var(--c) 10%, transparent); }
 .builder__sheet thead th:first-child { background: transparent; }
-.builder__sheet tbody th { font-weight: 600; color: var(--slate); white-space: nowrap; width: 1%; }
+.builder__sheet tbody th { font-weight: 600; color: var(--slate); width: 1%; min-width: 190px; }
 .builder__sheet td { color: var(--ink); font-variant-numeric: tabular-nums; }
 .builder__sheet tr.is-output th, .builder__sheet tr.is-output td { background: color-mix(in srgb, var(--green, #5cb85c) 12%, transparent); font-weight: 700; color: var(--ink); }
 .builder__sheet .builder__hint { margin-top: 6px; }
