@@ -453,9 +453,10 @@ export default function ProgrammeBuilder({ slug, head }) {
               <>
                 <div className="gantt">
                   <div className="gantt__axis" aria-hidden="true">
+                    <em>{t(flock.axis)}</em>
                     {ticks.map((day) => (
                       <span key={day} style={{ insetInlineStart: `${(day / flock.days) * 100}%` }}>
-                        {t(flock.axis)} {flock.axis === 'Week' ? day / 7 : day}
+                        {flock.axis === 'Week' ? day / 7 : day}
                       </span>
                     ))}
                   </div>
@@ -498,7 +499,7 @@ export default function ProgrammeBuilder({ slug, head }) {
                           [flock.countLabel || 'Number of birds', () => number(clampNumber(birds, 0))],
                           ['Treatment days', (row) => row.sheet.treatmentDays],
                           ['Amount per day', (row) => row.sheet.perDay, true],
-                          ['Total amount', (row) => row.sheet.total, true],
+                          ['Total quantity required for the treatment', (row) => row.sheet.total, true],
                         ].map(([label, value, output]) => (
                           <tr key={label} className={output ? 'is-output' : undefined}>
                             <th scope="row">{output && <span aria-hidden="true">▸ </span>}{t(label)}</th>
