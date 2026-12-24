@@ -1239,7 +1239,7 @@
   "Mix rate": "Takaran campuran",
   "Treatment days": "Hari perlakuan",
   "Amount per day": "Jumlah per hari",
-  "Total amount": "Jumlah total",
+  "Total quantity required for the treatment": "Jumlah total yang dibutuhkan untuk perlakuan",
   "Amount per day is the average over the treatment days. Use the day-by-day guide below for exact daily amounts.": "Jumlah per hari adalah rata-rata selama hari perlakuan. Gunakan panduan harian di bawah untuk jumlah tepat setiap hari.",
   "Dosing days": "Hari pemberian",
   "changed": "diubah",

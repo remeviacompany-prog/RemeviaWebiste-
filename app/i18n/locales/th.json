@@ -1239,7 +1239,7 @@
   "Mix rate": "อัตราผสม",
   "Treatment days": "จำนวนวันที่ให้",
   "Amount per day": "ปริมาณต่อวัน",
-  "Total amount": "ปริมาณทั้งหมด",
+  "Total quantity required for the treatment": "ปริมาณทั้งหมดที่ต้องใช้สำหรับการรักษา",
   "Amount per day is the average over the treatment days. Use the day-by-day guide below for exact daily amounts.": "ปริมาณต่อวันคือค่าเฉลี่ยตลอดวันที่ให้ ดูคู่มือรายวันด้านล่างสำหรับปริมาณที่แน่นอนในแต่ละวัน",
   "Dosing days": "วันที่ให้",
   "changed": "เปลี่ยนแล้ว",

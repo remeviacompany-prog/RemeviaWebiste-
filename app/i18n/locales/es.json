@@ -1239,7 +1239,7 @@
   "Mix rate": "Tasa de mezcla",
   "Treatment days": "Días de tratamiento",
   "Amount per day": "Cantidad por día",
-  "Total amount": "Cantidad total",
+  "Total quantity required for the treatment": "Cantidad total necesaria para el tratamiento",
   "Amount per day is the average over the treatment days. Use the day-by-day guide below for exact daily amounts.": "La cantidad por día es el promedio de los días de tratamiento. Use la guía día a día de abajo para las cantidades exactas.",
   "Dosing days": "Días de dosis",
   "changed": "modificado",
