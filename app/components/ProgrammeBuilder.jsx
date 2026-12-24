@@ -187,7 +187,11 @@ const number = (value, digits = 0) =>
 const amount = (value) => number(value, value < 10 ? 1 : 0);
 
 const productText = (ml) => (ml >= 1000 ? `${number(ml / 1000, 2)} L` : `${number(ml, ml < 10 ? 1 : 0)} ml`);
-const kgText = (kg) => `${number(kg, kg < 10 ? 2 : 0)} kg`;
+// Small flocks need fine steps: grams under 1 kg, so the amount per day still adds up to the total.
+const kgText = (kg) => {
+  if (kg > 0 && kg < 1) return `${number(kg * 1000, kg < 0.1 ? 1 : 0)} g`;
+  return `${number(kg, kg < 10 ? 2 : kg < 100 ? 1 : 0)} kg`;
+};
 
 const clampNumber = (raw, fallback) => {
   const value = Number(raw);
@@ -276,7 +280,7 @@ export default function ProgrammeBuilder({ slug, head }) {
         const min = rate.min * tonnes;
         const max = rate.max * tonnes;
         quantity = {
-          text: min === max ? `${amount(max)} kg` : `${amount(min)}–${amount(max)} kg`,
+          text: min === max ? kgText(max) : `${kgText(min)}–${kgText(max)}`,
           packs: Math.ceil(max / FEED_BAG_KG),
         };
         const span = schedule.span || [1, flock.days];
@@ -482,7 +486,7 @@ export default function ProgrammeBuilder({ slug, head }) {
                 <div className="builder__sheet">
                   <h4>{t("Calculation sheet")}</h4>
                   <div className="builder__sheet-scroll">
-                    <table>
+                    <table style={{ '--cols': plan.rows.length }}>
                       <thead>
                         <tr>
                           <th scope="col"><span className="sr-only">{t("Step")}</span></th>
