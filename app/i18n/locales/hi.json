@@ -1239,7 +1239,7 @@
   "Mix rate": "मिश्रण दर",
   "Treatment days": "उपचार के दिन",
   "Amount per day": "प्रति दिन मात्रा",
-  "Total amount": "कुल मात्रा",
+  "Total quantity required for the treatment": "उपचार के लिए आवश्यक कुल मात्रा",
   "Amount per day is the average over the treatment days. Use the day-by-day guide below for exact daily amounts.": "प्रति दिन मात्रा उपचार के दिनों का औसत है। सटीक दैनिक मात्रा के लिए नीचे दिन-प्रतिदिन गाइड देखें।",
   "Dosing days": "खुराक के दिन",
   "changed": "बदला गया",

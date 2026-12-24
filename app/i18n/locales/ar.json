@@ -1239,7 +1239,7 @@
   "Mix rate": "نسبة الخلط",
   "Treatment days": "أيام المعالجة",
   "Amount per day": "الكمية في اليوم",
-  "Total amount": "الكمية الإجمالية",
+  "Total quantity required for the treatment": "الكمية الإجمالية اللازمة للمعالجة",
   "Amount per day is the average over the treatment days. Use the day-by-day guide below for exact daily amounts.": "الكمية في اليوم هي المتوسط خلال أيام المعالجة. استخدم الدليل اليومي أدناه للكميات الدقيقة لكل يوم.",
   "Dosing days": "أيام الجرعات",
   "changed": "تم التغيير",

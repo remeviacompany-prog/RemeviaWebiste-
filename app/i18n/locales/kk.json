@@ -1239,7 +1239,7 @@
   "Mix rate": "Араластыру мөлшері",
   "Treatment days": "Емдеу күндері",
   "Amount per day": "Күніне мөлшер",
-  "Total amount": "Жалпы мөлшер",
+  "Total quantity required for the treatment": "Емдеуге қажетті жалпы мөлшер",
   "Amount per day is the average over the treatment days. Use the day-by-day guide below for exact daily amounts.": "Күніне мөлшер — емдеу күндерінің орташасы. Нақты күндік мөлшер үшін төмендегі күн сайынғы нұсқаулықты қараңыз.",
   "Dosing days": "Дозалау күндері",
   "changed": "өзгертілді",
