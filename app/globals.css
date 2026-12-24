@@ -10598,10 +10598,15 @@ main .section, .section { padding-block: clamp(36px, 4vw, 56px); }
 .builder__daily { margin-top: 10px; }
 .builder__daily summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ci); }
 .builder__daily p { margin: 6px 0 !important; font-size: 12.5px !important; }
-@media (max-width: 480px) {
-  .builder__sheet table { font-size: 12px; }
-  .builder__sheet th, .builder__sheet td { padding: 6px 7px; }
-  .builder__sheet tbody th { white-space: normal; width: 28%; min-width: 92px; font-size: 11px; }
+/* On phones each step's name sits on its own line above its values, so every product fits without swiping. */
+@media (max-width: 560px) {
+  .builder__sheet table, .builder__sheet thead, .builder__sheet tbody { display: block; min-width: 0; font-size: 12px; }
+  .builder__sheet tr { display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); border-top: 1px solid rgba(15, 27, 61, .08); }
+  .builder__sheet thead tr { border-top: 0; }
+  .builder__sheet th, .builder__sheet td { padding: 2px 6px 7px; border-top: 0; overflow-wrap: anywhere; }
+  .builder__sheet thead th { padding: 7px 6px; font-size: 11px; letter-spacing: 0; }
+  .builder__sheet thead th:first-child { position: absolute; padding: 0; }
+  .builder__sheet tbody th { grid-column: 1 / -1; width: auto; min-width: 0; padding: 6px 6px 0; font-size: 11px; }
 }
 
 /* ==========================================================================
