@@ -1,10 +1,7 @@
 import './globals.css';
 import { LanguageProvider } from './context/LanguageContext';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import EmailPopup from './components/EmailPopup';
-import CtaSection from './components/CtaSection';
-import DatasheetRequest from './components/DatasheetRequest';
+import SiteShell from './components/SiteShell';
+import { getSite } from './lib/site-store';
 import { LANGUAGES, LANG_KEY } from './i18n/languages';
 
 // Runs before first paint: restores the saved language's direction and hides the
@@ -48,7 +45,8 @@ const ORGANIZATION = {
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: '+91 79947 64845', email: 'care@remevia.in' }],
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const site = await getSite(); // edits and documents saved in /admin
   return (
     <html lang="en" dir="ltr" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
@@ -62,15 +60,8 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <LanguageProvider>
-          <Header />
-          <main id="main">
-            {children}
-          </main>
-          <CtaSection />
-          <Footer />
-          <EmailPopup />
-          <DatasheetRequest />
+        <LanguageProvider site={site}>
+          <SiteShell>{children}</SiteShell>
         </LanguageProvider>
       </body>
     </html>

@@ -10870,7 +10870,7 @@ body .bhero { position: relative; isolation: isolate; }
 body .bhero__stage { isolation: auto; }
 body .bhero__stage::before {
   display: block !important;
-  background: url("/assets/img/hero-leaf-light.jpg") right top 14% / auto 165% no-repeat !important;
+  background: var(--hero-photo, url("/assets/img/hero-leaf-light.jpg")) right top 14% / auto 165% no-repeat !important; /* --hero-photo: a picture chosen in the admin */
   opacity: 1 !important;
   filter: none !important;
   mix-blend-mode: multiply;
