@@ -31,3 +31,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# admin edits and uploads made while developing
+/.admin-data/
+/public/local-files/
