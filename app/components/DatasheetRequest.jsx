@@ -12,7 +12,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMPTY = { name: '', company: '', phone: '', email: '', web: '', country: '', deliver: 'whatsapp', remevia_hp: '' };
 
 // Any button on the site opens the one shared dialog by firing this event.
-// The visitor chooses brochure, MSDS and/or COA of the product (`slug`); `kind` ticks one of them in advance.
+// The visitor chooses brochure, MSDS, COA and/or research report of the product (`slug`); `kind` ticks one of them in advance.
 // Once their details are saved, the chosen files download straight away.
 // `gated` is for a single research report (`doc`, `file`): it asks for the fuller form (organisation, website, country, email or WhatsApp) used for research reports.
 export function DatasheetButton({ product, slug, kind, doc, file, gated = false, className = 'btn', style, children }) {
@@ -30,7 +30,7 @@ export default function DatasheetRequest() {
   const pathname = usePathname() || '/';
   const dialog = useRef(null);
   const [request, setRequest] = useState({ product: '', slug: '', doc: '', file: null, gated: false });
-  const [picked, setPicked] = useState([]); // kinds ticked: brochure, msds, coa
+  const [picked, setPicked] = useState([]); // kinds ticked: brochure, msds, coa, research
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
