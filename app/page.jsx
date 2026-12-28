@@ -7,6 +7,7 @@ import BrandHero from './components/BrandHero';
 import FoodChain from './components/FoodChain';
 import MissionVision from './components/MissionVision';
 import ChallengeFinder from './components/ChallengeFinder';
+import { docFor } from './data/documents';
 import CardVideo from './components/CardVideo';
 import ProgrammeBuilder from './components/ProgrammeBuilder';
 
@@ -53,7 +54,7 @@ const QUALITY = [
 ];
 
 export default function HomePage() {
-  const { t } = useLanguage();
+  const { t, documents } = useLanguage();
 
   return (
     <>
@@ -87,7 +88,7 @@ export default function HomePage() {
                   <div className="pcard__meta">
                     {p.chips.map((chip) => <span className="chip" key={chip}>{t(chip)}</span>)}
                   </div>
-                  <span className="pcard__docs">{t("Brochure, MSDS & COA")}</span>
+                  <span className="pcard__docs">{t(docFor(p.href.split('/').pop(), 'research', documents) ? "Brochure, MSDS, COA & research publication" : "Brochure, MSDS & COA")}</span>
                 </div>
               </Link>
             ))}

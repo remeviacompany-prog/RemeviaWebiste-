@@ -73,5 +73,7 @@ export const documentChoices = (slug, saved) => [
     { kind: 'msds', doc: 'MSDS', label: 'MSDS (Material Safety Data Sheet)' },
     { kind: 'coa', doc: 'COA', label: 'COA (Certificate of Analysis)' },
   ].map((choice) => ({ ...choice, item: docFor(slug, choice.kind, saved) })),
+  // Only products that have a research report offer it (TL TREAT and TL EGG).
+  ...documentsOf(slug, saved).filter((d) => d.kind === 'research').map((item) => ({ kind: 'research', doc: 'Research report', label: item.title || 'Research report', item })),
   ...documentsOf(slug, saved).filter((d) => d.kind === 'other').map((item) => ({ kind: item.id, doc: item.title, label: item.title, item })),
 ].map(({ item, ...choice }) => ({ ...choice, file: item ? downloadUrl(slug, item) : null }));

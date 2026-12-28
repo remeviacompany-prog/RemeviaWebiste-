@@ -9,7 +9,7 @@ const KINDS = [
   { kind: 'brochure', label: 'Product brochure' },
   { kind: 'msds', label: 'MSDS (Material Safety Data Sheet)' },
   { kind: 'coa', label: 'COA (Certificate of Analysis)' },
-  { kind: 'research', label: 'Research report', note: 'Visitors fill in a longer form before this one' },
+  { kind: 'research', label: 'Research report', note: 'Also offered in the download form. Its own button asks for a few more details' },
 ];
 
 const size = (bytes) => (bytes ? `${(bytes / 1048576).toFixed(bytes < 1048576 ? 2 : 1)} MB` : '');
