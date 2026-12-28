@@ -2,7 +2,8 @@ import { after, NextResponse } from 'next/server';
 import { saveRecord } from '../../lib/firebase';
 import { sendMail, mailConfigured } from '../../lib/mail';
 import { blocked } from '../../lib/guard';
-import { DOCUMENTS, fileUrl } from '../../data/documents';
+import { readStore } from '../../lib/site-store';
+import { documentsOf, fileUrl } from '../../data/documents';
 
 // Receives enquiries from the site's forms: saves each one in Firestore, emails it to the Remevia
 // team, and emails the chosen documents (PDFs attached, plus links) to the visitor when they gave an email address.
@@ -37,27 +38,33 @@ const escape = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;',
 const PRODUCT_SLUGS = { 'TL TREAT': 'tltreat', 'CURTECT-CRD': 'curtect-crd', 'EKSIT-CRD': 'eksit-crd', 'TL EGG': 'tlegg', 'TL HEALER': 'tl-healer', 'TL REPEAL': 'tlrepeal' };
 const DOC_KINDS = { 'Product brochure': 'brochure', MSDS: 'msds', COA: 'coa', 'Research report': 'research' };
 const KIND_TITLES = { brochure: 'product brochure', msds: 'MSDS', coa: 'COA (Certificate of Analysis)', research: 'research report' };
-function documentsFor(products, docLabels) {
+// `saved` is the document list from /admin; extra documents there are matched by their title.
+function documentsFor(products, docLabels, saved) {
   const product = String(products || '').split(',')[0].trim();
   const slug = PRODUCT_SLUGS[product];
-  const kinds = [...new Set(String(docLabels || '').split(',').map((label) => DOC_KINDS[label.trim()]).filter(Boolean))];
-  return kinds.flatMap((kind) => {
-    const item = slug && (DOCUMENTS[slug] || []).find((d) => d.kind === kind);
+  const labels = [...new Set(String(docLabels || '').split(',').map((label) => label.trim()).filter(Boolean))];
+  return labels.flatMap((label) => {
+    const kind = DOC_KINDS[label];
+    const item = slug && documentsOf(slug, saved).find((d) => (kind ? d.kind === kind : d.kind === 'other' && d.title === label));
     if (!item) return [];
     const url = fileUrl(item.file);
-    return [{ product, title: `${product} ${KIND_TITLES[kind]}`, name: item.file.split('/').pop(), url: url.startsWith('http') ? url : `https://remevia.in${url}` }];
+    return [{ product, title: `${product} ${KIND_TITLES[kind] || item.title}`, size: item.size || 0, name: item.name || item.file.split('/').pop(), url: url.startsWith('http') ? url : `https://remevia.in${url}` }];
   });
 }
 
 // Chosen documents that are not on the website, so the team knows to send them by hand.
-function missingDocuments(products, docLabels) {
+function missingDocuments(products, docLabels, saved) {
   return String(docLabels || '').split(',').map((label) => label.trim())
-    .filter((label) => DOC_KINDS[label] && !documentsFor(products, label).length);
+    .filter((label) => DOC_KINDS[label] && !documentsFor(products, label, saved).length);
 }
 
 // Emails the visitor their PDFs in one message. A file that cannot be fetched is still there as a link.
 async function emailDocuments(docs, data) {
+  // Mail servers refuse very large messages, so big files are sent as links only.
+  let room = 10 * 1024 * 1024;
   const attachments = (await Promise.all(docs.map(async (doc) => {
+    if (doc.size > room) return null;
+    room -= doc.size;
     try {
       const file = await fetch(doc.url, { cache: 'no-store' });
       if (!file.ok) throw new Error(`HTTP ${file.status}`);
@@ -122,7 +129,11 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: 'Missing required details.' }, { status: 400 });
   }
 
-  const missing = isDocRequest ? missingDocuments(data.products, data.doc) : [];
+  const documents = isDocRequest ? await readStore('documents').catch((err) => {
+    console.error('[enquiry] could not read the document list', err?.message || err);
+    return null;
+  }) : null;
+  const missing = isDocRequest ? missingDocuments(data.products, data.doc, documents) : [];
   const rows = [
     ...FIELDS.filter(([key]) => data[key]).map(([key, label]) => [label, data[key]]),
     ...(missing.length ? [['Please send by hand', `${missing.join(', ')} (not on the website yet)`]] : []),
@@ -156,7 +167,7 @@ export async function POST(request) {
       console.error('[enquiry] team email failed', err?.message || err);
     }
 
-    const docs = isDocRequest ? documentsFor(data.products, data.doc) : [];
+    const docs = isDocRequest ? documentsFor(data.products, data.doc, documents) : [];
     // Sent after the response, so fetching the PDFs does not hold up the visitor's download.
     if (docs.length && data.email && EMAIL.test(data.email)) after(() => emailDocuments(docs, data));
   }
