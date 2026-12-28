@@ -22,17 +22,27 @@ const PRIVATE_KEY = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n');
 export const firebaseConfigured = process.env.FIREBASE_DISABLED !== '1';
 export const firebaseAdminConfigured = Boolean(CLIENT_EMAIL && PRIVATE_KEY);
 
-let adminDb;
-async function admin() {
-  if (adminDb) return adminDb;
+async function adminApp() {
   const { initializeApp, getApps, cert } = await import('firebase-admin/app');
-  const { getFirestore } = await import('firebase-admin/firestore');
-  const app = getApps()[0] || initializeApp({
+  return getApps()[0] || initializeApp({
     credential: cert({ projectId: PROJECT_ID, clientEmail: CLIENT_EMAIL, privateKey: PRIVATE_KEY }),
     projectId: PROJECT_ID,
+    storageBucket: process.env.FIREBASE_STORAGE_BUCKET || `${PROJECT_ID}.firebasestorage.app`,
   });
-  adminDb = getFirestore(app);
+}
+
+let adminDb;
+export async function admin() {
+  if (adminDb) return adminDb;
+  const { getFirestore } = await import('firebase-admin/firestore');
+  adminDb = getFirestore(await adminApp());
   return adminDb;
+}
+
+// The Storage bucket that holds the site's documents, images and videos.
+export async function bucket() {
+  const { getStorage } = await import('firebase-admin/storage');
+  return getStorage(await adminApp()).bucket();
 }
 
 // Firestore REST wants every field typed; the site only stores strings.

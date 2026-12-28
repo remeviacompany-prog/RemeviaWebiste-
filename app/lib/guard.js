@@ -6,14 +6,18 @@ const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 10;
 const hits = new Map(); // "route:ip" -> times of recent requests
 
+// True when a browser sent the request from a page on another website.
+export function otherSite(request) {
+  const origin = request.headers.get('origin');
+  if (!origin) return false;
+  let host = '';
+  try { host = new URL(origin).host; } catch { /* "null" or malformed */ }
+  return host !== request.headers.get('host');
+}
+
 // Returns null when the request may continue, otherwise { status, error }.
 export function blocked(request, route) {
-  const origin = request.headers.get('origin');
-  if (origin) {
-    let host = '';
-    try { host = new URL(origin).host; } catch { /* "null" or malformed */ }
-    if (host !== request.headers.get('host')) return { status: 403, error: 'Not allowed.' };
-  }
+  if (otherSite(request)) return { status: 403, error: 'Not allowed.' };
 
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
   const key = `${route}:${ip}`;
