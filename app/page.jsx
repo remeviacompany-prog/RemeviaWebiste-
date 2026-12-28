@@ -78,7 +78,7 @@ export default function HomePage() {
                   <span className="pcard__band" aria-hidden="true"><span>{p.name}</span></span>
                   {p.video
                     ? <CardVideo name={p.video} alt={p.name} />
-                    : <img src={p.img} alt={p.name} loading="lazy" width="400" height="400" />}
+                    : <img src={t(p.img)} alt={p.name} loading="lazy" width="400" height="400" />}
                 </div>
                 <div className="pcard__body">
                   <span className="pcard__cat">{t(p.cat)}</span>

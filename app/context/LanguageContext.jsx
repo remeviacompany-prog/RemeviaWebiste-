@@ -1,7 +1,14 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
+import { usePathname } from 'next/navigation';
 import { LANGUAGES, LANG_KEY } from '../i18n/languages';
+import { fileUrl } from '../data/documents';
+import { mediaKind, SHARED } from '../data/site-content';
+
+// Loaded only inside the admin, so visitors never download it.
+const EditBridge = dynamic(() => import('../components/EditBridge'), { ssr: false });
 
 // Each dictionary loads only when its language is selected.
 const LOADERS = {
@@ -23,8 +30,56 @@ const LanguageContext = createContext({
   setLang: () => {},
   t: (text, vars) => interpolate(text, vars),
   tx: (value) => value,
+  link: (name, fallback) => fallback,
+  documents: {},
   isRtl: false,
 });
+const SiteContext = createContext(null);
+
+// The admin opens the site's pages in a frame with this name to edit them (see EditBridge.jsx).
+export const EDIT_FRAME = 'remevia-admin';
+export const inEditor = () => typeof window !== 'undefined' && window.name === EDIT_FRAME && window.parent !== window;
+
+const neverChanges = () => () => {};
+
+// While editing: every text on the page, so a click can be matched to it. scope → original → details.
+export const editRegistry = new Map();
+function register(scope, source, base, raw, shown) {
+  if (!editRegistry.has(scope)) editRegistry.set(scope, new Map());
+  editRegistry.get(scope).set(source, { base, raw, shown });
+}
+// Values in the product data that are not wording.
+const NOT_TEXT = new Set(['slug', 'cls', 'packagingType', 'related', 'rates', 'video', 'href']);
+
+// Builds the translate functions for one part of the site. An edit made in /admin wins over the
+// built-in translation; a language without either shows the English edit, then the original.
+function translator({ lang, dict, content, editing, scope }) {
+  const edits = content[scope];
+  const find = (source) => {
+    const base = dict?.[source] ?? source;
+    const edit = edits?.[lang]?.[source] ?? (dict?.[source] === undefined ? edits?.en?.[source] : undefined);
+    if (edit === undefined) return [base, base];
+    return [base, mediaKind(source) === 'text' ? edit : fileUrl(edit)];
+  };
+  const t = (source, vars) => {
+    if (typeof source !== 'string') return source;
+    const [base, raw] = find(source);
+    const shown = interpolate(raw, vars);
+    if (editing) register(scope, source, base, raw, shown);
+    return shown;
+  };
+  // Translates every string in a data object. Product names, paths and other
+  // values with no dictionary entry pass through unchanged.
+  const tx = function walk(value, key) {
+    if (typeof value === 'string') return NOT_TEXT.has(key) ? value : t(value);
+    if (Array.isArray(value)) return value.map((item) => walk(item, key));
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, walk(v, k)]));
+    }
+    return value;
+  };
+  return { t, tx: (value) => tx(value) };
+}
 
 /**
  * Renders a translated string containing <b>…</b> or <a>…</a> markup, so a
@@ -40,7 +95,10 @@ export function rich(text, linkProps = {}) {
   });
 }
 
-export function LanguageProvider({ children }) {
+// `site` is what was saved in /admin: { content, documents }.
+export function LanguageProvider({ children, site }) {
+  const [draft, setDraft] = useState(null); // unsaved content, shown only inside the admin
+  const editing = useSyncExternalStore(neverChanges, inEditor, () => false);
   const [state, setState] = useState({ lang: 'en', dict: null });
   const requestId = useRef(0);
   const dictRef = useRef(null);
@@ -65,6 +123,10 @@ export function LanguageProvider({ children }) {
   }, []);
 
   useEffect(() => {
+    if (inEditor()) { // the admin chooses the language there
+      document.documentElement.removeAttribute('data-i18n-pending');
+      return;
+    }
     let saved = null;
     try {
       saved = localStorage.getItem(LANG_KEY);
@@ -76,6 +138,7 @@ export function LanguageProvider({ children }) {
   }, [applyLang]);
 
   const setLang = useCallback((code) => {
+    if (inEditor()) return;
     try {
       localStorage.setItem(LANG_KEY, code);
     } catch (e) {
@@ -106,27 +169,41 @@ export function LanguageProvider({ children }) {
     return () => observer.disconnect();
   }, [state.dict]);
 
-  const t = useCallback(
-    (text, vars) => interpolate(state.dict?.[text] ?? text, vars),
-    [state.dict]
-  );
-
-  // Translates every string in a data object. Product names, paths and other
-  // values with no dictionary entry pass through unchanged.
-  const tx = useCallback(function walk(value) {
-    if (typeof value === 'string') return state.dict?.[value] ?? value;
-    if (Array.isArray(value)) return value.map(walk);
-    if (value && typeof value === 'object') {
-      return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, walk(v)]));
-    }
-    return value;
-  }, [state.dict]);
+  const content = useMemo(() => draft || site?.content || {}, [draft, site]);
+  const documents = site?.documents;
+  const base = useMemo(() => {
+    const shared = translator({ ...state, content, editing, scope: SHARED });
+    return {
+      lang: state.lang,
+      setLang,
+      isRtl: isRtlLang(state.lang),
+      documents: documents || {},
+      // Addresses set in the admin under "Header & footer" (social pages, WhatsApp number).
+      link: (name, fallback) => content[SHARED]?.en?.[`link:${name}`] ?? fallback,
+      ...shared,
+    };
+  }, [state, content, documents, editing, setLang]);
+  const siteValue = useMemo(() => ({ state, content, editing, base }), [state, content, editing, base]);
 
   return (
-    <LanguageContext.Provider value={{ lang: state.lang, setLang, t, tx, isRtl: isRtlLang(state.lang) }}>
-      {children}
-    </LanguageContext.Provider>
+    <SiteContext.Provider value={siteValue}>
+      <LanguageContext.Provider value={base}>
+        {children}
+        {editing && <EditBridge lang={state.lang} content={content} setDraft={setDraft} applyLang={applyLang} />}
+      </LanguageContext.Provider>
+    </SiteContext.Provider>
   );
+}
+
+// Wraps the page itself, so its edits belong to that page only and not to the header and footer.
+export function PageScope({ children }) {
+  const { state, content, editing, base } = useContext(SiteContext);
+  const pathname = usePathname() || '/';
+  const value = useMemo(
+    () => ({ ...base, ...translator({ ...state, content, editing, scope: pathname }) }),
+    [state, content, editing, base, pathname],
+  );
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

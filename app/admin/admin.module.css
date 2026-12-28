@@ -1,0 +1,85 @@
+/* The admin screens. Colours and fonts come from the site's globals.css. */
+.app { display: grid; grid-template-columns: 190px minmax(0, 1fr) 340px; height: 100dvh; background: var(--mist); font-size: 14px; line-height: 1.45; }
+.app button, .app select, .app input, .app textarea, .card button, .card input { font: inherit; }
+
+.side { overflow-y: auto; padding: 16px 12px; background: #fff; border-inline-end: 1px solid var(--line); }
+.side img { width: 92px; height: auto; margin: 0 8px 8px; }
+.side h2 { margin: 16px 8px 6px; font: 600 12px var(--body); color: var(--muted); }
+.side nav button, .side nav a { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: var(--ink); text-align: start; text-decoration: none; cursor: pointer; }
+.side nav .sub { padding-inline-start: 24px; }
+.side nav button:hover, .side nav a:hover { background: var(--mist); }
+.side nav button:disabled { opacity: .45; cursor: not-allowed; }
+.side nav button[aria-current] { background: #E6F4EA; color: var(--leaf-dd); font-weight: 600; }
+
+.stage { display: flex; flex-direction: column; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.bar h1 { margin: 0 8px 0 0; font: 600 18px var(--display); }
+.bar select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.grow { flex: 1; }
+.canvas { flex: 1; min-height: 0; margin: 12px; overflow: hidden; }
+.canvas iframe { display: block; width: 100%; height: 100%; transform-origin: 0 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.canvas .phone { width: min(390px, 100%); margin-inline: auto; }
+.note { margin: 0; padding: 8px 16px; background: #FFF8E6; color: #6B4E00; }
+
+.panel { display: flex; flex-direction: column; overflow-y: auto; background: #fff; border-inline-start: 1px solid var(--line); }
+.tabs { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px; padding: 10px 10px 0; background: #fff; border-bottom: 1px solid var(--line); }
+.tabs button { padding: 8px 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--slate); cursor: pointer; }
+.tabs button[aria-pressed="true"] { border-color: var(--leaf-d); color: var(--ink); font-weight: 600; }
+
+.item, .docs { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.item label, .addDoc label, .card label, .settings label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; }
+.item input, .item textarea, .addDoc input, .card input, .settings input { width: 100%; padding: 9px 11px; border: 1px solid #B9C4D0; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 400; }
+.item textarea { resize: vertical; line-height: 1.5; }
+.item .quiet { align-self: flex-start; }
+.item summary { padding: 6px 0; font-weight: 600; cursor: pointer; }
+.where { margin: 0; font-weight: 600; }
+.preview { width: 100%; max-height: 240px; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; background: var(--mist); }
+.list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.list button { width: 100%; padding: 8px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+.list button:hover { background: var(--mist); }
+.list i { display: inline-block; width: 8px; height: 8px; margin-inline-end: 7px; border-radius: 50%; background: var(--leaf); }
+
+.docs ul { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.doc { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
+.doc > div { display: flex; flex-direction: column; gap: 2px; }
+.doc a { color: var(--blue); overflow-wrap: anywhere; }
+.doc small, .settings small { color: var(--slate); font-weight: 400; }
+.docBtns { display: flex; gap: 8px; }
+.addDoc { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.addDoc label { width: 100%; }
+
+.btn, .quiet, .primary { padding: 8px 14px; border: 1px solid #B9C4D0; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; cursor: pointer; }
+.quiet { border-color: transparent; padding-inline: 8px; color: var(--blue); }
+.btn:hover, .quiet:hover { background: var(--mist); }
+.quiet[aria-pressed="true"] { background: #E6F4EA; color: var(--leaf-dd); }
+.primary { border-color: var(--leaf-d); background: var(--leaf-d); color: #fff; }
+.primary:hover { background: var(--leaf-dd); }
+.btn:disabled, .quiet:disabled, .primary:disabled { opacity: .5; cursor: not-allowed; }
+.app :focus-visible, .card :focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+.help { margin: 0; color: var(--slate); }
+.bad { margin: 0; color: #B3261E; }
+.good { margin: 0; color: var(--leaf-dd); }
+.warn { margin: 0 0 16px; padding: 12px 14px; border-radius: 8px; background: #FFF8E6; color: #6B4E00; }
+
+.settings { grid-column: 2 / -1; overflow-y: auto; padding: 28px; }
+.settings h1 { margin: 0 0 16px; font: 600 24px var(--display); }
+.settings h2 { margin: 0; font: 600 17px var(--display); }
+.settings form { display: flex; flex-direction: column; gap: 14px; max-width: 440px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.settings .warn { max-width: 440px; }
+.settings .primary { align-self: flex-start; }
+
+.gate { display: grid; place-items: center; min-height: 100dvh; padding: 20px; background: var(--mist); font-size: 15px; }
+.card { width: min(100%, 380px); padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.card img { width: 110px; height: auto; }
+.card h1 { margin: 12px 0 16px; font: 600 22px var(--display); }
+.card form { display: flex; flex-direction: column; gap: 14px; }
+
+@media (max-width: 1000px) {
+  .app { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .side nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  .side h2 { display: none; }
+  .side nav button, .side nav a, .side nav .sub { width: auto; padding-inline: 10px; }
+  .canvas { height: 62dvh; flex: none; }
+  .settings { grid-column: auto; padding: 20px 16px; }
+}

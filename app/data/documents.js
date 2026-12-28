@@ -7,10 +7,17 @@ export const FIREBASE_FILES = 'https://firebasestorage.googleapis.com/v0/b/remev
 const RAW_BASE = process.env.NEXT_PUBLIC_FILES_BASE || FIREBASE_FILES;
 const FILES_BASE = (RAW_BASE === 'local' ? '/' : RAW_BASE).replace(/\/?$/, '/');
 
-export const fileUrl = (path) => (FILES_BASE.includes('firebasestorage.googleapis.com')
+// Files uploaded while developing (/local-files/...) and full addresses are used as they are.
+export const fileUrl = (path) => (/^(\/|https:)/.test(path) ? path : FILES_BASE.includes('firebasestorage.googleapis.com')
   ? `${FILES_BASE}${encodeURIComponent(path)}?alt=media`
   : `${FILES_BASE}${path}`);
 
+// True for files that belong to the site: its Firebase folders, or a local upload while developing.
+export const isStoredFile = (path) => typeof path === 'string'
+  && /^(docs|assets\/img|assets\/video|\/local-files)\/[\w\-./]{1,300}$/.test(path) && !path.includes('..');
+
+// The documents the site starts with. Uploads made in /admin replace a product's whole list and are
+// passed to the functions below as `saved` (see getSite in app/lib/site-store.js).
 // kind: brochure | msds | coa | research. Research reports need the fuller form (gated: true).
 export const DOCUMENTS = {
   tltreat: [
@@ -47,16 +54,24 @@ export const DOCUMENTS = {
   ],
 };
 
-export const docFor = (slug, kind) => (DOCUMENTS[slug] || []).find((d) => d.kind === kind);
+export const documentsOf = (slug, saved) => (saved && Object.hasOwn(saved, slug) ? saved[slug] : DOCUMENTS[slug]) || [];
 
-// Same-site link that saves the PDF to the visitor's device (see app/api/document/route.js).
-export const downloadUrl = (slug, kind) => `/api/document?product=${encodeURIComponent(slug)}&kind=${encodeURIComponent(kind)}`;
+// What identifies a document in links: its kind, or its id for extra documents (kind "other").
+export const docKey = (item) => (item.kind === 'other' ? item.id : item.kind);
+export const docFor = (slug, key, saved) => documentsOf(slug, saved).find((d) => docKey(d) === key);
+
+// Same-site link that saves the PDF to the visitor's device (see app/api/document/route.js). `v` changes
+// with every upload, so nobody is given a remembered copy of the old file.
+export const downloadUrl = (slug, item) => `/api/document?product=${encodeURIComponent(slug)}&kind=${encodeURIComponent(docKey(item))}${item.id ? `&v=${item.id}` : ''}`;
 
 // The documents a visitor can choose from in the download form. `file` is missing when Remevia has not
 // supplied that document yet: it shows as "On request" and the team sends it.
 // `doc` is the name sent with the enquiry; app/api/enquiry/route.js matches on it.
-export const documentChoices = (slug) => [
-  { kind: 'brochure', doc: 'Product brochure', label: 'Product brochure' },
-  { kind: 'msds', doc: 'MSDS', label: 'MSDS (Material Safety Data Sheet)' },
-  { kind: 'coa', doc: 'COA', label: 'COA (Certificate of Analysis)' },
-].map((choice) => ({ ...choice, file: docFor(slug, choice.kind) ? downloadUrl(slug, choice.kind) : null }));
+export const documentChoices = (slug, saved) => [
+  ...[
+    { kind: 'brochure', doc: 'Product brochure', label: 'Product brochure' },
+    { kind: 'msds', doc: 'MSDS', label: 'MSDS (Material Safety Data Sheet)' },
+    { kind: 'coa', doc: 'COA', label: 'COA (Certificate of Analysis)' },
+  ].map((choice) => ({ ...choice, item: docFor(slug, choice.kind, saved) })),
+  ...documentsOf(slug, saved).filter((d) => d.kind === 'other').map((item) => ({ kind: item.id, doc: item.title, label: item.title, item })),
+].map(({ item, ...choice }) => ({ ...choice, file: item ? downloadUrl(slug, item) : null }));

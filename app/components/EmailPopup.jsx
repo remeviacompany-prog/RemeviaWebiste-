@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { useLanguage } from '../context/LanguageContext';
+import { inEditor, useLanguage } from '../context/LanguageContext';
 
 const DELAY_MS = 3000;
 const SEEN_KEY = 'remevia-popup-seen';
@@ -37,7 +37,7 @@ export default function EmailPopup() {
 
   useEffect(() => {
     // Someone landing on the contact page is already filling in a form.
-    if (pathname === '/contact' || hasSeenRecently()) return undefined;
+    if (pathname === '/contact' || pathname?.startsWith('/admin') || inEditor() || hasSeenRecently()) return undefined;
     const timer = setTimeout(() => {
       dialog.current?.showModal();
       rememberSeen();
@@ -84,9 +84,9 @@ export default function EmailPopup() {
         </button>
 
         <div className="popup__art" aria-hidden="true">
-          <span className="popup__disc popup__disc--a"><img src="/assets/img/tl-egg-hen.webp" alt="" /></span>
-          <span className="popup__disc popup__disc--b"><img src="/assets/img/eksit-crd-hen.webp" alt="" /></span>
-          <span className="popup__disc popup__disc--c"><img src="/assets/img/tl-healer.webp" alt="" /></span>
+          <span className="popup__disc popup__disc--a"><img src={t('/assets/img/tl-egg-hen.webp')} alt="" /></span>
+          <span className="popup__disc popup__disc--b"><img src={t('/assets/img/eksit-crd-hen.webp')} alt="" /></span>
+          <span className="popup__disc popup__disc--c"><img src={t('/assets/img/tl-healer.webp')} alt="" /></span>
         </div>
 
         <div className="popup__body">

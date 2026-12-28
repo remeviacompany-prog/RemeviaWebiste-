@@ -10,7 +10,7 @@ const CSP = [
   `img-src 'self' data: blob: ${FILES}`,
   `media-src 'self' ${FILES}`,
   `connect-src 'self' ${FILES}${dev ? ' ws:' : ''}`,
-  'frame-src https://www.google.com', // map on the contact page
+  "frame-src 'self' https://www.google.com", // the admin's page preview; map on the contact page
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

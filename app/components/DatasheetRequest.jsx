@@ -26,7 +26,7 @@ export function DatasheetButton({ product, slug, kind, doc, file, gated = false,
 
 // Asks for contact details before a document download, and passes the request to the team.
 export default function DatasheetRequest() {
-  const { t } = useLanguage();
+  const { t, documents } = useLanguage();
   const pathname = usePathname() || '/';
   const dialog = useRef(null);
   const [request, setRequest] = useState({ product: '', slug: '', doc: '', file: null, gated: false });
@@ -74,7 +74,7 @@ export default function DatasheetRequest() {
     setErrors((er) => ({ ...er, [key]: undefined }));
   };
 
-  const choices = request.gated ? [] : documentChoices(request.slug);
+  const choices = request.gated ? [] : documentChoices(request.slug, documents);
   const wanted = request.gated
     ? [{ kind: 'research', doc: request.doc, label: request.doc, file: request.file }]
     : choices.filter((c) => picked.includes(c.kind));

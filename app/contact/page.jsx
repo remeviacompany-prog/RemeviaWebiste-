@@ -4,7 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import PageHero from '../components/PageHero';
-import WhatsAppContinue from '../components/WhatsAppContinue';
+import WhatsAppContinue, { WHATSAPP } from '../components/WhatsAppContinue';
 import { rich, useLanguage } from '../context/LanguageContext';
 
 const ETYPE = {
@@ -14,7 +14,7 @@ const ETYPE = {
 };
 
 function ContactForm() {
-  const { t } = useLanguage();
+  const { t, link } = useLanguage();
   const searchParams = useSearchParams();
   const [etype, setEtype] = useState('trial');
   const [selectedProducts, setSelectedProducts] = useState([]);
@@ -298,22 +298,22 @@ function ContactForm() {
                   <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>
                 </svg>
                 <span>
-                  Remevia Pvt. Ltd.<br />
-                  Padiyur P.O, Pin - 680688,<br />
-                  Thrissur Dist., Kerala, India
+                  {t('Remevia Pvt. Ltd.')}<br />
+                  {t('Padiyur P.O, Pin - 680688,')}<br />
+                  {t('Thrissur Dist., Kerala, India')}
                 </span>
               </div>
               <div className="info__row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>
                 </svg>
-                <a href="tel:+917994764845">+91 79947 64845</a>
+                <a href={`tel:${t('+91 79947 64845').replace(/[^+\d]/g, '')}`}>{t('+91 79947 64845')}</a>
               </div>
               <div className="info__row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
                 </svg>
-                <a href="mailto:care@remevia.in">care@remevia.in</a>
+                <a href={`mailto:${t('care@remevia.in')}`}>{t('care@remevia.in')}</a>
               </div>
               <div className="info__row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -321,7 +321,7 @@ function ContactForm() {
                 </svg>
                 <span>{t("Monday to Saturday, 9:00–18:00 IST")}</span>
               </div>
-              <a className="btn btn--light" href="https://wa.me/917994764845" target="_blank" rel="noopener noreferrer">
+              <a className="btn btn--light" href={`https://wa.me/${link('whatsapp', WHATSAPP)}`} target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 20l1.3-4.2A8.2 8.2 0 1 1 8.4 19z"/>
                   <path d="M9 8.5c0 3.4 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.4-2.5-1.7-2.9-2.9l1-1-1-2z"/>

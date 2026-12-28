@@ -45,7 +45,7 @@ export default function AboutPage() {
             </ul>
           </div>
           <figure className="story__art">
-            <img src="/assets/img/hero-leaf.webp" alt={t("A leaf with its natural active molecules highlighted")} width="1672" height="941" loading="lazy" />
+            <img src={t('/assets/img/hero-leaf.webp')} alt={t("A leaf with its natural active molecules highlighted")} width="1672" height="941" loading="lazy" />
             <div className="story__badge story__badge--a"><b>6</b><span>{t("Formulations")}</span></div>
             <div className="story__badge story__badge--b"><b>0</b><span>{t("Antibiotic residues")}</span></div>
             <figcaption><Icon name="pin" size={16} />{t("Kerala, India")}</figcaption>
