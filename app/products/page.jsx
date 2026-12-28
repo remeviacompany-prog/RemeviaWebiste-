@@ -219,7 +219,7 @@ export default function ProductsPage() {
                   <div className={`prow__media ${p.video ? 'prow__media--video' : ''}`} style={{ '--focus': p.focus }}>
                     {p.video ? <CardVideo name={p.video} alt={p.name} /> : (
                     <img 
-                      src={p.img} 
+                      src={t(p.img)} 
                       alt={p.name} 
                       loading="lazy" 
                       width="360" 
