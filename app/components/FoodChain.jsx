@@ -30,7 +30,7 @@ export default function FoodChain() {
     <>
       <section className="triad" aria-label={t("From ancient medicine to modern science")}>
         <article className="triad__panel triad__panel--past">
-          <img className="triad__portrait" src="/assets/img/portrait-hippocrates.png" alt={t("Portrait of Hippocrates")} width="224" height="288" loading="lazy" />
+          <img className="triad__portrait" src={t('/assets/img/portrait-hippocrates.png')} alt={t("Portrait of Hippocrates")} width="224" height="288" loading="lazy" />
           <blockquote>
             <p>{gold(t("“Let food be thy medicine, and medicine be thy food.”"), ['medicine', 'food'])}</p>
             <footer>{t("Hippocrates, ancient Greek physician")}</footer>
@@ -40,11 +40,11 @@ export default function FoodChain() {
         </article>
 
         <div className="triad__panel triad__panel--brand">
-          <video className="triad__video" src="/assets/video/remevia-flock.mp4" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+          <video className="triad__video" src={t('/assets/video/remevia-flock.mp4')} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
         </div>
 
         <article className="triad__panel triad__panel--modern">
-          <img className="triad__portrait" src="/assets/img/portrait-fleming.png" alt={t("Portrait of Alexander Fleming")} width="224" height="288" loading="lazy" />
+          <img className="triad__portrait" src={t('/assets/img/portrait-fleming.png')} alt={t("Portrait of Alexander Fleming")} width="224" height="288" loading="lazy" />
           <blockquote>
             <p>{gold(t("“Nature gave us penicillin; nature gives us its replacement.”"), ['nature'], ['gives us its'])}</p>
             <footer>{t("Alexander Fleming's legacy")}</footer>

@@ -7,7 +7,7 @@ import ProgrammeBuilder, { hasCalculator } from './ProgrammeBuilder';
 import { FormulaFacts } from './PageHero';
 import { Icon, iconFor } from './icons';
 import { DatasheetButton } from './DatasheetRequest';
-import { docFor, downloadUrl } from '../data/documents';
+import { docFor, documentsOf, downloadUrl } from '../data/documents';
 import { PRODUCTS_DATA } from '../data/products';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -32,7 +32,7 @@ const splitNote = (note = '') => {
 };
 
 export default function ProductDetailPage({ product: source }) {
-  const { t, tx } = useLanguage();
+  const { t, tx, documents } = useLanguage();
   const root = useRef(null);
 
   // Cards fade up as they scroll into view. Only switched on once this runs, so nothing
@@ -84,7 +84,7 @@ export default function ProductDetailPage({ product: source }) {
     <div className={`pd ${product.cls}`} ref={root}>
       {/* Product hero */}
       <section className={`dhero ${product.cls}`}>
-        <img className="hero-leaf" src="/assets/img/hero-leaf.webp" alt="" aria-hidden="true" width="1672" height="941" />
+        <img className="hero-leaf" src={t('/assets/img/hero-leaf.webp')} alt="" aria-hidden="true" width="1672" height="941" />
         <div className="wrap dhero__grid">
           <div className="dhero__copy">
             <nav className="crumbs hero-in" style={{ '--d': '0s' }} aria-label={t("Breadcrumb")}>
@@ -347,13 +347,14 @@ export default function ProductDetailPage({ product: source }) {
                 ['brochure', 'Product brochure', 'Product brochure', 'file'],
                 ['msds', 'MSDS (Material Safety Data Sheet)', 'MSDS', 'file'],
                 ['coa', 'COA (Certificate of Analysis)', 'COA', 'certificate'],
-                ['research', null, 'Research report', 'lab'],
+                ['research', 'Research report', 'Research report', 'lab'],
+                ...documentsOf(source.slug, documents).filter((d) => d.kind === 'other').map((d) => [d.id, d.title, d.title, 'file']),
               ].map(([kind, label, doc, icon]) => {
-                const item = docFor(source.slug, kind);
+                const item = docFor(source.slug, kind, documents);
                 if (kind === 'research' && !item) return null;
                 return (
                   <DatasheetButton key={kind} className="dl" product={product.name} slug={source.slug} kind={kind} doc={doc}
-                    file={item ? downloadUrl(source.slug, kind) : undefined} gated={Boolean(item?.gated)}>
+                    file={item ? downloadUrl(source.slug, item) : undefined} gated={Boolean(item?.gated)}>
                     <i><Icon name={icon} size={22} /></i>
                     <span>
                       <b>{t(item?.title || label)}</b>
@@ -396,7 +397,7 @@ export default function ProductDetailPage({ product: source }) {
               return (
                 <Link key={rel.slug} className={`rcard ${rel.cls}`} href={`/products/${rel.slug}`}>
                   <span className="rcard__media">
-                    <img src={rel.img} alt="" loading="lazy" width="400" height="400" />
+                    <img src={t(rel.img)} alt="" loading="lazy" width="400" height="400" />
                   </span>
                   <span className="rcard__body">
                     <small className="rcard__cat">{t(rel.cat).split('·')[0].trim()}</small>

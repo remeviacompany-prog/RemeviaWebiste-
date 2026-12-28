@@ -4,12 +4,15 @@ import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
 
+const PHOTO = '/assets/img/hero-leaf-light.jpg'; // drawn by globals.css (.bhero__stage::before)
+
 export default function BrandHero() {
   const { t } = useLanguage();
+  const photo = t(PHOTO);
 
   return (
     <section className="bhero">
-      <div className="bhero__stage">
+      <div className="bhero__stage" data-media={PHOTO} style={photo === PHOTO ? undefined : { '--hero-photo': `url("${photo}")` }}>
         <div className="wrap bhero__grid">
           <div className="bhero__copy">
             <h1 className="hero-in" style={{ '--d': '0s' }}>
@@ -31,7 +34,7 @@ export default function BrandHero() {
       </div>
       <div className="bhero__band">
         <div className="wrap bhero__band-in">
-          <img src="/assets/img/logo.png" alt="Remevia" width="429" height="310" />
+          <img src={t('/assets/img/logo.png')} alt="Remevia" width="429" height="310" />
           <span>{t("Advanced botanical science for poultry immunity")}</span>
         </div>
       </div>

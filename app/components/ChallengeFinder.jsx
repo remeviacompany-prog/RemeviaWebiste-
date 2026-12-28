@@ -169,7 +169,7 @@ export default function ChallengeFinder() {
 
           <div className={`finder__result ${item.cls} ${swapping ? 'is-swapping' : ''}`}>
             <div className="finder__visual">
-              <img src={item.img} alt={t("{name} for poultry", { name: item.name })} />
+              <img src={t(item.img)} alt={t("{name} for poultry", { name: item.name })} />
             </div>
             <div className="finder__details">
               <span className="finder__cat">{t(item.cat)}</span>
